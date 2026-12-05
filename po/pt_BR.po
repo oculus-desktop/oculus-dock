@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.elementary.dock\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-25 16:31+0000\n"
+"POT-Creation-Date: 2026-12-05 21:00+0000\n"
 "PO-Revision-Date: 2024-08-15 13:34+0000\n"
 "Last-Translator: José Rafael <jrafaeldesantana@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://l10n.elementary.io/projects/"
@@ -19,32 +19,36 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Weblate 5.6.2\n"
 
-#: src/AppSystem/App.vala:93
+#: src/AppSystem/App.vala:268
 #, c-format
 msgid "Open with %s Graphics"
 msgstr "Abrir com gráficos %s"
 
-#: src/AppSystem/Launcher.vala:80
+#: src/AppSystem/Launcher.vala:79
 msgid "Keep in Dock"
 msgstr "Manter no Dock"
 
-#: src/AppSystem/Launcher.vala:83
+#: src/AppSystem/Launcher.vala:82
 msgid "Uninstall"
 msgstr ""
 
-#: src/AppSystem/Launcher.vala:84
-msgid "View in AppCenter"
+#: src/AppSystem/Launcher.vala:83
+msgid "View in Software"
+msgstr ""
+
+#: src/AppSystem/Launcher.vala:88
+msgid "Recent"
 msgstr ""
 
 #: src/AppSystem/Background/BackgroundAppRow.vala:36
 msgid "Quit"
 msgstr ""
 
-#: src/AppSystem/Background/BackgroundItem.vala:31
+#: src/AppSystem/Background/BackgroundItem.vala:33
 msgid "Background Apps"
 msgstr ""
 
-#: src/AppSystem/Background/BackgroundItem.vala:33
+#: src/AppSystem/Background/BackgroundItem.vala:35
 msgid "Apps running without a visible window."
 msgstr ""
 

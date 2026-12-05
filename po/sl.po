@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.elementary.dock\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-25 16:31+0000\n"
+"POT-Creation-Date: 2026-12-05 21:00+0000\n"
 "PO-Revision-Date: 2026-01-19 16:55+0000\n"
 "Last-Translator: Jernej Virag <jernej@virag.si>\n"
 "Language-Team: Slovenian <https://l10n.elementaryos.org/projects/desktop/"
@@ -20,32 +20,36 @@ msgstr ""
 "n%100==4 ? 2 : 3;\n"
 "X-Generator: Weblate 5.11.4\n"
 
-#: src/AppSystem/App.vala:93
+#: src/AppSystem/App.vala:268
 #, c-format
 msgid "Open with %s Graphics"
 msgstr "Odpri z %s grafično"
 
-#: src/AppSystem/Launcher.vala:80
+#: src/AppSystem/Launcher.vala:79
 msgid "Keep in Dock"
 msgstr "Ohrani v sidrišču"
 
-#: src/AppSystem/Launcher.vala:83
+#: src/AppSystem/Launcher.vala:82
 msgid "Uninstall"
 msgstr ""
 
-#: src/AppSystem/Launcher.vala:84
-msgid "View in AppCenter"
+#: src/AppSystem/Launcher.vala:83
+msgid "View in Software"
+msgstr ""
+
+#: src/AppSystem/Launcher.vala:88
+msgid "Recent"
 msgstr ""
 
 #: src/AppSystem/Background/BackgroundAppRow.vala:36
 msgid "Quit"
 msgstr "Zapri"
 
-#: src/AppSystem/Background/BackgroundItem.vala:31
+#: src/AppSystem/Background/BackgroundItem.vala:33
 msgid "Background Apps"
 msgstr "Aplikacije v ozadju"
 
-#: src/AppSystem/Background/BackgroundItem.vala:33
+#: src/AppSystem/Background/BackgroundItem.vala:35
 msgid "Apps running without a visible window."
 msgstr "Aplikacije, ki tečejo brez vidnega okna."
 

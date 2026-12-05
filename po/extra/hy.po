@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extra\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-25 16:31+0000\n"
+"POT-Creation-Date: 2026-12-05 21:00+0000\n"
 "PO-Revision-Date: 2026-12-03 14:04+0000\n"
 "Last-Translator: Davit Yedigaryan <davit.yedigaryan.1993@gmail.com>\n"
 "Language-Team: Armenian <https://l10n.elementaryos.org/projects/desktop/dock-"
@@ -27,49 +27,41 @@ msgstr "Dock"
 msgid "Launch apps and switch between them"
 msgstr "Գործարկել հավելվածներ և անցնել դրանց միջև"
 
-#: data/dock.metainfo.xml.in:21
-msgid "elementary, Inc."
-msgstr "elementary, Inc."
-
-#: data/dock.metainfo.xml.in:29 data/dock.metainfo.xml.in:40
-#: data/dock.metainfo.xml.in:53 data/dock.metainfo.xml.in:65
-#: data/dock.metainfo.xml.in:80 data/dock.metainfo.xml.in:86
-#: data/dock.metainfo.xml.in:92 data/dock.metainfo.xml.in:107
-#: data/dock.metainfo.xml.in:119
-msgid "Updated translations"
-msgstr "Թարմացված թարգմանություններ"
-
-#: data/dock.metainfo.xml.in:93
-msgid "Open context menus with long-press"
-msgstr "Համատեքստային ցանկերը բացվում են երկար սեղմելով"
-
-#: data/dock.metainfo.xml.in:94
-msgid "Cycle through windows when hovering over an app with drag-and-drop"
+#: data/dock.metainfo.xml.in:14
+msgid "Based on upstream work by elementary, Inc."
 msgstr ""
-"Պատուհանների միջև անցում կատարել՝ հավելվածի վրա մկնիկը պահելիս (drag-and-"
-"drop-ի ժամանակ)"
 
-#: data/dock.metainfo.xml.in:95
-msgid "Improve memory usage"
-msgstr "Բարելավվել է հիշողության օգտագործումը"
+#~ msgid "elementary, Inc."
+#~ msgstr "elementary, Inc."
 
-#: data/dock.metainfo.xml.in:96
-msgid "Fix dock bounds when hide mode is 'Never'"
-msgstr "Շտկվել են Dock-ի սահմանները, երբ թաքցնելու ռեժիմը «Երբեք» է"
+#~ msgid "Updated translations"
+#~ msgstr "Թարմացված թարգմանություններ"
 
-#: data/dock.metainfo.xml.in:120
-msgid "Fixes a crash when dragging a file that's not a launcher to the dock"
-msgstr ""
-"Շտկում է խափանումը, որը տեղի էր ունենում գործարկիչ (launcher) չհանդիսացող "
-"ֆայլը Dock-ի վրա քաշելիս"
+#~ msgid "Open context menus with long-press"
+#~ msgstr "Համատեքստային ցանկերը բացվում են երկար սեղմելով"
 
-#: data/dock.metainfo.xml.in:121
-msgid ""
-"Hide badges, progressbars, and running indicators while dragging a launcher"
-msgstr ""
-"Գործարկիչը քաշելիս թաքցվում են նշանները, առաջընթացի գոտիները և աշխատող "
-"հավելվածների ցուցիչները"
+#~ msgid "Cycle through windows when hovering over an app with drag-and-drop"
+#~ msgstr ""
+#~ "Պատուհանների միջև անցում կատարել՝ հավելվածի վրա մկնիկը պահելիս (drag-and-"
+#~ "drop-ի ժամանակ)"
 
-#: data/dock.metainfo.xml.in:135
-msgid "Complete rewrite 🎉️"
-msgstr "Ամբողջական վերագրում 🎉️"
+#~ msgid "Improve memory usage"
+#~ msgstr "Բարելավվել է հիշողության օգտագործումը"
+
+#~ msgid "Fix dock bounds when hide mode is 'Never'"
+#~ msgstr "Շտկվել են Dock-ի սահմանները, երբ թաքցնելու ռեժիմը «Երբեք» է"
+
+#~ msgid "Fixes a crash when dragging a file that's not a launcher to the dock"
+#~ msgstr ""
+#~ "Շտկում է խափանումը, որը տեղի էր ունենում գործարկիչ (launcher) չհանդիսացող "
+#~ "ֆայլը Dock-ի վրա քաշելիս"
+
+#~ msgid ""
+#~ "Hide badges, progressbars, and running indicators while dragging a "
+#~ "launcher"
+#~ msgstr ""
+#~ "Գործարկիչը քաշելիս թաքցվում են նշանները, առաջընթացի գոտիները և աշխատող "
+#~ "հավելվածների ցուցիչները"
+
+#~ msgid "Complete rewrite 🎉️"
+#~ msgstr "Ամբողջական վերագրում 🎉️"

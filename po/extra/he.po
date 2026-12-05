@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extra\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-25 16:31+0000\n"
+"POT-Creation-Date: 2026-12-05 21:00+0000\n"
 "PO-Revision-Date: 2025-10-30 09:55+0000\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <https://l10n.elementaryos.org/projects/desktop/dock-"
@@ -28,43 +28,35 @@ msgstr "מעגן"
 msgid "Launch apps and switch between them"
 msgstr "הפעלת יישומים ומעבר ביניהם"
 
-#: data/dock.metainfo.xml.in:21
-msgid "elementary, Inc."
-msgstr "elementary בע״מ."
+#: data/dock.metainfo.xml.in:14
+msgid "Based on upstream work by elementary, Inc."
+msgstr ""
 
-#: data/dock.metainfo.xml.in:29 data/dock.metainfo.xml.in:40
-#: data/dock.metainfo.xml.in:53 data/dock.metainfo.xml.in:65
-#: data/dock.metainfo.xml.in:80 data/dock.metainfo.xml.in:86
-#: data/dock.metainfo.xml.in:92 data/dock.metainfo.xml.in:107
-#: data/dock.metainfo.xml.in:119
-msgid "Updated translations"
-msgstr "התרגומים עודכנו"
+#~ msgid "elementary, Inc."
+#~ msgstr "elementary בע״מ."
 
-#: data/dock.metainfo.xml.in:93
-msgid "Open context menus with long-press"
-msgstr "אפשר לפתוח תפריטי הקשר בלחיצה ארוכה"
+#~ msgid "Updated translations"
+#~ msgstr "התרגומים עודכנו"
 
-#: data/dock.metainfo.xml.in:94
-msgid "Cycle through windows when hovering over an app with drag-and-drop"
-msgstr "מעבר במחזוריות בין החלונות בעת ריחוף מעל יישום עם גרירה"
+#~ msgid "Open context menus with long-press"
+#~ msgstr "אפשר לפתוח תפריטי הקשר בלחיצה ארוכה"
 
-#: data/dock.metainfo.xml.in:95
-msgid "Improve memory usage"
-msgstr "שיפור ניצולת הזיכרון"
+#~ msgid "Cycle through windows when hovering over an app with drag-and-drop"
+#~ msgstr "מעבר במחזוריות בין החלונות בעת ריחוף מעל יישום עם גרירה"
 
-#: data/dock.metainfo.xml.in:96
-msgid "Fix dock bounds when hide mode is 'Never'"
-msgstr "תוקנו גבולות המעגן כשמצב ההסתרה הוא‚אף פעם’"
+#~ msgid "Improve memory usage"
+#~ msgstr "שיפור ניצולת הזיכרון"
 
-#: data/dock.metainfo.xml.in:120
-msgid "Fixes a crash when dragging a file that's not a launcher to the dock"
-msgstr "תוקנה תקלה בגרירת קובץ שאינו משגר למעגן"
+#~ msgid "Fix dock bounds when hide mode is 'Never'"
+#~ msgstr "תוקנו גבולות המעגן כשמצב ההסתרה הוא‚אף פעם’"
 
-#: data/dock.metainfo.xml.in:121
-msgid ""
-"Hide badges, progressbars, and running indicators while dragging a launcher"
-msgstr "הסתרת עיטורים, סרגל התקדמות ומחווני הפעלה בעת גרירת משגר"
+#~ msgid "Fixes a crash when dragging a file that's not a launcher to the dock"
+#~ msgstr "תוקנה תקלה בגרירת קובץ שאינו משגר למעגן"
 
-#: data/dock.metainfo.xml.in:135
-msgid "Complete rewrite 🎉️"
-msgstr "שכתוב מלא מחדש 🎉️"
+#~ msgid ""
+#~ "Hide badges, progressbars, and running indicators while dragging a "
+#~ "launcher"
+#~ msgstr "הסתרת עיטורים, סרגל התקדמות ומחווני הפעלה בעת גרירת משגר"
+
+#~ msgid "Complete rewrite 🎉️"
+#~ msgstr "שכתוב מלא מחדש 🎉️"

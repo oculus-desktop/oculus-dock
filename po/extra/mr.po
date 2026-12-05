@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extra\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-25 16:31+0000\n"
+"POT-Creation-Date: 2026-12-05 21:00+0000\n"
 "PO-Revision-Date: 2026-06-04 03:56+0000\n"
 "Last-Translator: Automatic translation add-on <noreply-addon-"
 "autotranslate@weblate.org>\n"
@@ -28,43 +28,23 @@ msgstr "डॉक"
 msgid "Launch apps and switch between them"
 msgstr "अ‍ॅप्स लाँच करा आणि त्यांच्यामध्ये स्विच करा"
 
-#: data/dock.metainfo.xml.in:21
-msgid "elementary, Inc."
-msgstr "एलिमेंटरी, Inc ."
-
-#: data/dock.metainfo.xml.in:29 data/dock.metainfo.xml.in:40
-#: data/dock.metainfo.xml.in:53 data/dock.metainfo.xml.in:65
-#: data/dock.metainfo.xml.in:80 data/dock.metainfo.xml.in:86
-#: data/dock.metainfo.xml.in:92 data/dock.metainfo.xml.in:107
-#: data/dock.metainfo.xml.in:119
-msgid "Updated translations"
-msgstr "अद्ययावत भाषांतर"
-
-#: data/dock.metainfo.xml.in:93
-msgid "Open context menus with long-press"
+#: data/dock.metainfo.xml.in:14
+msgid "Based on upstream work by elementary, Inc."
 msgstr ""
 
-#: data/dock.metainfo.xml.in:94
-msgid "Cycle through windows when hovering over an app with drag-and-drop"
-msgstr ""
+#~ msgid "elementary, Inc."
+#~ msgstr "एलिमेंटरी, Inc ."
 
-#: data/dock.metainfo.xml.in:95
-msgid "Improve memory usage"
-msgstr ""
+#~ msgid "Updated translations"
+#~ msgstr "अद्ययावत भाषांतर"
 
-#: data/dock.metainfo.xml.in:96
-msgid "Fix dock bounds when hide mode is 'Never'"
-msgstr ""
+#~ msgid "Fixes a crash when dragging a file that's not a launcher to the dock"
+#~ msgstr "लाँचर नसलेली फाइल डॉकवर ड्रॅग करताना क्रॅशचे निराकरण करते"
 
-#: data/dock.metainfo.xml.in:120
-msgid "Fixes a crash when dragging a file that's not a launcher to the dock"
-msgstr "लाँचर नसलेली फाइल डॉकवर ड्रॅग करताना क्रॅशचे निराकरण करते"
+#~ msgid ""
+#~ "Hide badges, progressbars, and running indicators while dragging a "
+#~ "launcher"
+#~ msgstr "लाँचर ड्रॅग करताना बॅज, प्रोग्रेसबार आणि रनिंग इंडिकेटर लपवा"
 
-#: data/dock.metainfo.xml.in:121
-msgid ""
-"Hide badges, progressbars, and running indicators while dragging a launcher"
-msgstr "लाँचर ड्रॅग करताना बॅज, प्रोग्रेसबार आणि रनिंग इंडिकेटर लपवा"
-
-#: data/dock.metainfo.xml.in:135
-msgid "Complete rewrite 🎉️"
-msgstr "पूर्ण पुनर्लेखन"
+#~ msgid "Complete rewrite 🎉️"
+#~ msgstr "पूर्ण पुनर्लेखन"

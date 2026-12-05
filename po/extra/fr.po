@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extra\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-25 16:31+0000\n"
+"POT-Creation-Date: 2026-12-05 21:00+0000\n"
 "PO-Revision-Date: 2025-05-20 23:55+0000\n"
 "Last-Translator: Nathan <bonnemainsnathan@gmail.com>\n"
 "Language-Team: French <https://l10n.elementaryos.org/projects/desktop/dock-"
@@ -27,50 +27,42 @@ msgstr "Dock"
 msgid "Launch apps and switch between them"
 msgstr "Lancez des applications et naviguez entre elles"
 
-#: data/dock.metainfo.xml.in:21
-msgid "elementary, Inc."
-msgstr "elementary, Inc."
-
-#: data/dock.metainfo.xml.in:29 data/dock.metainfo.xml.in:40
-#: data/dock.metainfo.xml.in:53 data/dock.metainfo.xml.in:65
-#: data/dock.metainfo.xml.in:80 data/dock.metainfo.xml.in:86
-#: data/dock.metainfo.xml.in:92 data/dock.metainfo.xml.in:107
-#: data/dock.metainfo.xml.in:119
-msgid "Updated translations"
-msgstr "Mise à jour des traductions"
-
-#: data/dock.metainfo.xml.in:93
-msgid "Open context menus with long-press"
-msgstr "Ouvrez les menus contextuels avec un appui long"
-
-#: data/dock.metainfo.xml.in:94
-msgid "Cycle through windows when hovering over an app with drag-and-drop"
+#: data/dock.metainfo.xml.in:14
+msgid "Based on upstream work by elementary, Inc."
 msgstr ""
-"Basculez entre les fenêtres en survolant une application lors du glisser-"
-"déposer"
 
-#: data/dock.metainfo.xml.in:95
-msgid "Improve memory usage"
-msgstr "Amélioration de l'utilisation de la mémoire"
+#~ msgid "elementary, Inc."
+#~ msgstr "elementary, Inc."
 
-#: data/dock.metainfo.xml.in:96
-msgid "Fix dock bounds when hide mode is 'Never'"
-msgstr ""
-"Correction des limites du dock lorsque le mode de réduction est « Jamais »"
+#~ msgid "Updated translations"
+#~ msgstr "Mise à jour des traductions"
 
-#: data/dock.metainfo.xml.in:120
-msgid "Fixes a crash when dragging a file that's not a launcher to the dock"
-msgstr ""
-"Correction d'un plantage lors du déplacement d'un fichier qui n'est pas un "
-"lanceur vers le dock"
+#~ msgid "Open context menus with long-press"
+#~ msgstr "Ouvrez les menus contextuels avec un appui long"
 
-#: data/dock.metainfo.xml.in:121
-msgid ""
-"Hide badges, progressbars, and running indicators while dragging a launcher"
-msgstr ""
-"Masquage des badges, des barres de progression et des indicateurs de "
-"fonctionnement lors du déplacement d'un lanceur"
+#~ msgid "Cycle through windows when hovering over an app with drag-and-drop"
+#~ msgstr ""
+#~ "Basculez entre les fenêtres en survolant une application lors du glisser-"
+#~ "déposer"
 
-#: data/dock.metainfo.xml.in:135
-msgid "Complete rewrite 🎉️"
-msgstr "Réécriture complète 🎉️"
+#~ msgid "Improve memory usage"
+#~ msgstr "Amélioration de l'utilisation de la mémoire"
+
+#~ msgid "Fix dock bounds when hide mode is 'Never'"
+#~ msgstr ""
+#~ "Correction des limites du dock lorsque le mode de réduction est « Jamais »"
+
+#~ msgid "Fixes a crash when dragging a file that's not a launcher to the dock"
+#~ msgstr ""
+#~ "Correction d'un plantage lors du déplacement d'un fichier qui n'est pas "
+#~ "un lanceur vers le dock"
+
+#~ msgid ""
+#~ "Hide badges, progressbars, and running indicators while dragging a "
+#~ "launcher"
+#~ msgstr ""
+#~ "Masquage des badges, des barres de progression et des indicateurs de "
+#~ "fonctionnement lors du déplacement d'un lanceur"
+
+#~ msgid "Complete rewrite 🎉️"
+#~ msgstr "Réécriture complète 🎉️"

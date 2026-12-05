@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extra\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-25 16:31+0000\n"
+"POT-Creation-Date: 2026-12-05 21:00+0000\n"
 "PO-Revision-Date: 2025-05-10 13:24+0000\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: Japanese <https://l10n.elementaryos.org/projects/desktop/dock-"
@@ -27,50 +27,43 @@ msgstr "ドック"
 msgid "Launch apps and switch between them"
 msgstr "アプリを起動したり切り替えたりします"
 
-#: data/dock.metainfo.xml.in:21
-msgid "elementary, Inc."
-msgstr "elementary, Inc."
-
-#: data/dock.metainfo.xml.in:29 data/dock.metainfo.xml.in:40
-#: data/dock.metainfo.xml.in:53 data/dock.metainfo.xml.in:65
-#: data/dock.metainfo.xml.in:80 data/dock.metainfo.xml.in:86
-#: data/dock.metainfo.xml.in:92 data/dock.metainfo.xml.in:107
-#: data/dock.metainfo.xml.in:119
-msgid "Updated translations"
-msgstr "翻訳の更新"
-
-#: data/dock.metainfo.xml.in:93
-msgid "Open context menus with long-press"
-msgstr "長押しでコンテキストメニューを表示する機能を追加"
-
-#: data/dock.metainfo.xml.in:94
-msgid "Cycle through windows when hovering over an app with drag-and-drop"
+#: data/dock.metainfo.xml.in:14
+msgid "Based on upstream work by elementary, Inc."
 msgstr ""
-"ドラッグアンドドロップ中にドック上のアイコンをホバーすると、ウィンドウを切り"
-"替える機能を追加"
 
-#: data/dock.metainfo.xml.in:95
-msgid "Improve memory usage"
-msgstr "メモリー使用量を改善"
+#~ msgid "elementary, Inc."
+#~ msgstr "elementary, Inc."
 
-#: data/dock.metainfo.xml.in:96
-msgid "Fix dock bounds when hide mode is 'Never'"
-msgstr ""
-"“ドックを隠す”が“なし”の場合に、ドックの表示領域外の操作も受け付けてしまう不"
-"具合を修正"
+#~ msgid "Updated translations"
+#~ msgstr "翻訳の更新"
 
-#: data/dock.metainfo.xml.in:120
-msgid "Fixes a crash when dragging a file that's not a launcher to the dock"
-msgstr ""
-"ランチャーではないファイルをドックにドラッグするとクラッシュする不具合を修正"
+#~ msgid "Open context menus with long-press"
+#~ msgstr "長押しでコンテキストメニューを表示する機能を追加"
 
-#: data/dock.metainfo.xml.in:121
-msgid ""
-"Hide badges, progressbars, and running indicators while dragging a launcher"
-msgstr ""
-"ランチャーをドラッグしている間は、バッジ、プログレスバー、起動状態を示すイン"
-"ジケーターを表示しないように修正"
+#~ msgid "Cycle through windows when hovering over an app with drag-and-drop"
+#~ msgstr ""
+#~ "ドラッグアンドドロップ中にドック上のアイコンをホバーすると、ウィンドウを切"
+#~ "り替える機能を追加"
 
-#: data/dock.metainfo.xml.in:135
-msgid "Complete rewrite 🎉️"
-msgstr "コードの全面的な書き直し 🎉️"
+#~ msgid "Improve memory usage"
+#~ msgstr "メモリー使用量を改善"
+
+#~ msgid "Fix dock bounds when hide mode is 'Never'"
+#~ msgstr ""
+#~ "“ドックを隠す”が“なし”の場合に、ドックの表示領域外の操作も受け付けてしまう"
+#~ "不具合を修正"
+
+#~ msgid "Fixes a crash when dragging a file that's not a launcher to the dock"
+#~ msgstr ""
+#~ "ランチャーではないファイルをドックにドラッグするとクラッシュする不具合を修"
+#~ "正"
+
+#~ msgid ""
+#~ "Hide badges, progressbars, and running indicators while dragging a "
+#~ "launcher"
+#~ msgstr ""
+#~ "ランチャーをドラッグしている間は、バッジ、プログレスバー、起動状態を示すイ"
+#~ "ンジケーターを表示しないように修正"
+
+#~ msgid "Complete rewrite 🎉️"
+#~ msgstr "コードの全面的な書き直し 🎉️"

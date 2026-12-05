@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.elementary.dock\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-25 16:31+0000\n"
+"POT-Creation-Date: 2026-12-05 21:00+0000\n"
 "PO-Revision-Date: 2026-10-03 18:03+0000\n"
 "Last-Translator: Flynn <flynn@users.noreply.l10n.elementaryos.org>\n"
 "Language-Team: Cornish <https://l10n.elementaryos.org/projects/desktop/dock/"
@@ -25,32 +25,37 @@ msgstr ""
 "== 21 || n % 100 == 41 || n % 100 == 61 || n % 100 == 81)) ? 4 : 5))));\n"
 "X-Generator: Weblate 2026.5\n"
 
-#: src/AppSystem/App.vala:93
+#: src/AppSystem/App.vala:268
 #, c-format
 msgid "Open with %s Graphics"
 msgstr "Ygeri gans Grafegow %s"
 
-#: src/AppSystem/Launcher.vala:80
+#: src/AppSystem/Launcher.vala:79
 msgid "Keep in Dock"
 msgstr "Gwitha yn Kay"
 
-#: src/AppSystem/Launcher.vala:83
+#: src/AppSystem/Launcher.vala:82
 msgid "Uninstall"
 msgstr "Dilea"
 
-#: src/AppSystem/Launcher.vala:84
-msgid "View in AppCenter"
+#: src/AppSystem/Launcher.vala:83
+#, fuzzy
+msgid "View in Software"
 msgstr "Gweles yn Appva"
+
+#: src/AppSystem/Launcher.vala:88
+msgid "Recent"
+msgstr ""
 
 #: src/AppSystem/Background/BackgroundAppRow.vala:36
 msgid "Quit"
 msgstr "Kwytya"
 
-#: src/AppSystem/Background/BackgroundItem.vala:31
+#: src/AppSystem/Background/BackgroundItem.vala:33
 msgid "Background Apps"
 msgstr "Appys yn Kilva"
 
-#: src/AppSystem/Background/BackgroundItem.vala:33
+#: src/AppSystem/Background/BackgroundItem.vala:35
 msgid "Apps running without a visible window."
 msgstr "Appys usi owth eksekutya heb fenester weladow."
 

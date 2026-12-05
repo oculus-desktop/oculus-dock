@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extra\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-25 16:31+0000\n"
+"POT-Creation-Date: 2026-12-05 21:00+0000\n"
 "PO-Revision-Date: 2025-07-27 09:55+0000\n"
 "Last-Translator: lenify <lenify@tutanota.com>\n"
 "Language-Team: Belarusian <https://l10n.elementaryos.org/projects/desktop/"
@@ -28,45 +28,38 @@ msgstr "Док"
 msgid "Launch apps and switch between them"
 msgstr "Запускайце праграмы і пераключайцеся паміж імі"
 
-#: data/dock.metainfo.xml.in:21
-msgid "elementary, Inc."
-msgstr "elementary, Inc."
-
-#: data/dock.metainfo.xml.in:29 data/dock.metainfo.xml.in:40
-#: data/dock.metainfo.xml.in:53 data/dock.metainfo.xml.in:65
-#: data/dock.metainfo.xml.in:80 data/dock.metainfo.xml.in:86
-#: data/dock.metainfo.xml.in:92 data/dock.metainfo.xml.in:107
-#: data/dock.metainfo.xml.in:119
-msgid "Updated translations"
-msgstr "Абноўлены пераклады"
-
-#: data/dock.metainfo.xml.in:93
-msgid "Open context menus with long-press"
-msgstr "Адкрыццё кантэкстнага меню праз доўгае націсканне"
-
-#: data/dock.metainfo.xml.in:94
-msgid "Cycle through windows when hovering over an app with drag-and-drop"
-msgstr "Цыклаванне акон пры навядзенні на праграму пры перацягванні аб'ектаў"
-
-#: data/dock.metainfo.xml.in:95
-msgid "Improve memory usage"
-msgstr "Паляпшэнні выкарыстання памяці"
-
-#: data/dock.metainfo.xml.in:96
-msgid "Fix dock bounds when hide mode is 'Never'"
-msgstr "Выпраўленні граніц доку, калі рэжым хавання \"Ніколі\""
-
-#: data/dock.metainfo.xml.in:120
-msgid "Fixes a crash when dragging a file that's not a launcher to the dock"
-msgstr "Выпраўленне збою пры перацягванні в док не праграмы для запуску"
-
-#: data/dock.metainfo.xml.in:121
-msgid ""
-"Hide badges, progressbars, and running indicators while dragging a launcher"
+#: data/dock.metainfo.xml.in:14
+msgid "Based on upstream work by elementary, Inc."
 msgstr ""
-"Хаванне значкоў, панэляў выканання і індыкатараў працы пры перацягванні "
-"праграмы запуску"
 
-#: data/dock.metainfo.xml.in:135
-msgid "Complete rewrite 🎉️"
-msgstr "Поўнае перапісванне 🎉️"
+#~ msgid "elementary, Inc."
+#~ msgstr "elementary, Inc."
+
+#~ msgid "Updated translations"
+#~ msgstr "Абноўлены пераклады"
+
+#~ msgid "Open context menus with long-press"
+#~ msgstr "Адкрыццё кантэкстнага меню праз доўгае націсканне"
+
+#~ msgid "Cycle through windows when hovering over an app with drag-and-drop"
+#~ msgstr ""
+#~ "Цыклаванне акон пры навядзенні на праграму пры перацягванні аб'ектаў"
+
+#~ msgid "Improve memory usage"
+#~ msgstr "Паляпшэнні выкарыстання памяці"
+
+#~ msgid "Fix dock bounds when hide mode is 'Never'"
+#~ msgstr "Выпраўленні граніц доку, калі рэжым хавання \"Ніколі\""
+
+#~ msgid "Fixes a crash when dragging a file that's not a launcher to the dock"
+#~ msgstr "Выпраўленне збою пры перацягванні в док не праграмы для запуску"
+
+#~ msgid ""
+#~ "Hide badges, progressbars, and running indicators while dragging a "
+#~ "launcher"
+#~ msgstr ""
+#~ "Хаванне значкоў, панэляў выканання і індыкатараў працы пры перацягванні "
+#~ "праграмы запуску"
+
+#~ msgid "Complete rewrite 🎉️"
+#~ msgstr "Поўнае перапісванне 🎉️"

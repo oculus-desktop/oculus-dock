@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extra\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-25 16:31+0000\n"
+"POT-Creation-Date: 2026-12-05 21:00+0000\n"
 "PO-Revision-Date: 2025-06-03 03:55+0000\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Chinese (Traditional Han script) <https://"
@@ -27,43 +27,35 @@ msgstr "Dock"
 msgid "Launch apps and switch between them"
 msgstr "啟動應用程式或在它們之間切換"
 
-#: data/dock.metainfo.xml.in:21
-msgid "elementary, Inc."
-msgstr "elementary, Inc."
+#: data/dock.metainfo.xml.in:14
+msgid "Based on upstream work by elementary, Inc."
+msgstr ""
 
-#: data/dock.metainfo.xml.in:29 data/dock.metainfo.xml.in:40
-#: data/dock.metainfo.xml.in:53 data/dock.metainfo.xml.in:65
-#: data/dock.metainfo.xml.in:80 data/dock.metainfo.xml.in:86
-#: data/dock.metainfo.xml.in:92 data/dock.metainfo.xml.in:107
-#: data/dock.metainfo.xml.in:119
-msgid "Updated translations"
-msgstr "更新翻譯"
+#~ msgid "elementary, Inc."
+#~ msgstr "elementary, Inc."
 
-#: data/dock.metainfo.xml.in:93
-msgid "Open context menus with long-press"
-msgstr "長按開啟內文選單"
+#~ msgid "Updated translations"
+#~ msgstr "更新翻譯"
 
-#: data/dock.metainfo.xml.in:94
-msgid "Cycle through windows when hovering over an app with drag-and-drop"
-msgstr "新增拖曳時停駐在應用程式上面能切換視窗的功能"
+#~ msgid "Open context menus with long-press"
+#~ msgstr "長按開啟內文選單"
 
-#: data/dock.metainfo.xml.in:95
-msgid "Improve memory usage"
-msgstr "改善記憶體使用量"
+#~ msgid "Cycle through windows when hovering over an app with drag-and-drop"
+#~ msgstr "新增拖曳時停駐在應用程式上面能切換視窗的功能"
 
-#: data/dock.metainfo.xml.in:96
-msgid "Fix dock bounds when hide mode is 'Never'"
-msgstr "修正隱藏模式為永不時的 dock 範圍"
+#~ msgid "Improve memory usage"
+#~ msgstr "改善記憶體使用量"
 
-#: data/dock.metainfo.xml.in:120
-msgid "Fixes a crash when dragging a file that's not a launcher to the dock"
-msgstr "修正將不是啟動器的檔案拖曳到 Dock 上時會崩潰的問題"
+#~ msgid "Fix dock bounds when hide mode is 'Never'"
+#~ msgstr "修正隱藏模式為永不時的 dock 範圍"
 
-#: data/dock.metainfo.xml.in:121
-msgid ""
-"Hide badges, progressbars, and running indicators while dragging a launcher"
-msgstr "拖曳啟動器時隱藏徽章、進度條及執行中指示器"
+#~ msgid "Fixes a crash when dragging a file that's not a launcher to the dock"
+#~ msgstr "修正將不是啟動器的檔案拖曳到 Dock 上時會崩潰的問題"
 
-#: data/dock.metainfo.xml.in:135
-msgid "Complete rewrite 🎉️"
-msgstr "完全重寫 🎉️"
+#~ msgid ""
+#~ "Hide badges, progressbars, and running indicators while dragging a "
+#~ "launcher"
+#~ msgstr "拖曳啟動器時隱藏徽章、進度條及執行中指示器"
+
+#~ msgid "Complete rewrite 🎉️"
+#~ msgstr "完全重寫 🎉️"

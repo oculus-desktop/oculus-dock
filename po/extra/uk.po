@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extra\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-25 16:31+0000\n"
+"POT-Creation-Date: 2026-12-05 21:00+0000\n"
 "PO-Revision-Date: 2025-05-20 23:55+0000\n"
 "Last-Translator: Ihor Hordiichuk <igor_ck@outlook.com>\n"
 "Language-Team: Ukrainian <https://l10n.elementaryos.org/projects/desktop/"
@@ -28,48 +28,40 @@ msgstr "Док"
 msgid "Launch apps and switch between them"
 msgstr "Запуск застосунків і перемикання між ними"
 
-#: data/dock.metainfo.xml.in:21
-msgid "elementary, Inc."
-msgstr "elementary, Inc."
-
-#: data/dock.metainfo.xml.in:29 data/dock.metainfo.xml.in:40
-#: data/dock.metainfo.xml.in:53 data/dock.metainfo.xml.in:65
-#: data/dock.metainfo.xml.in:80 data/dock.metainfo.xml.in:86
-#: data/dock.metainfo.xml.in:92 data/dock.metainfo.xml.in:107
-#: data/dock.metainfo.xml.in:119
-msgid "Updated translations"
-msgstr "Оновлені переклади"
-
-#: data/dock.metainfo.xml.in:93
-msgid "Open context menus with long-press"
-msgstr "Відкриття контекстного меню затисканням"
-
-#: data/dock.metainfo.xml.in:94
-msgid "Cycle through windows when hovering over an app with drag-and-drop"
+#: data/dock.metainfo.xml.in:14
+msgid "Based on upstream work by elementary, Inc."
 msgstr ""
-"Перехід між вікнами за наведення на застосунок за допомогою перетягування"
 
-#: data/dock.metainfo.xml.in:95
-msgid "Improve memory usage"
-msgstr "Поліпшено використання пам'яті"
+#~ msgid "elementary, Inc."
+#~ msgstr "elementary, Inc."
 
-#: data/dock.metainfo.xml.in:96
-msgid "Fix dock bounds when hide mode is 'Never'"
-msgstr "Виправлено межі доку, коли режим приховування \"Ніколи\""
+#~ msgid "Updated translations"
+#~ msgstr "Оновлені переклади"
 
-#: data/dock.metainfo.xml.in:120
-msgid "Fixes a crash when dragging a file that's not a launcher to the dock"
-msgstr ""
-"Виправлено збій під час перетягування файлу, який не є панеллю запуску, до "
-"доку"
+#~ msgid "Open context menus with long-press"
+#~ msgstr "Відкриття контекстного меню затисканням"
 
-#: data/dock.metainfo.xml.in:121
-msgid ""
-"Hide badges, progressbars, and running indicators while dragging a launcher"
-msgstr ""
-"Приховування значків, індикаторів виконання та індикаторів роботи під час "
-"перетягування лаунчера"
+#~ msgid "Cycle through windows when hovering over an app with drag-and-drop"
+#~ msgstr ""
+#~ "Перехід між вікнами за наведення на застосунок за допомогою перетягування"
 
-#: data/dock.metainfo.xml.in:135
-msgid "Complete rewrite 🎉️"
-msgstr "Повністю переписано🎉️"
+#~ msgid "Improve memory usage"
+#~ msgstr "Поліпшено використання пам'яті"
+
+#~ msgid "Fix dock bounds when hide mode is 'Never'"
+#~ msgstr "Виправлено межі доку, коли режим приховування \"Ніколи\""
+
+#~ msgid "Fixes a crash when dragging a file that's not a launcher to the dock"
+#~ msgstr ""
+#~ "Виправлено збій під час перетягування файлу, який не є панеллю запуску, "
+#~ "до доку"
+
+#~ msgid ""
+#~ "Hide badges, progressbars, and running indicators while dragging a "
+#~ "launcher"
+#~ msgstr ""
+#~ "Приховування значків, індикаторів виконання та індикаторів роботи під час "
+#~ "перетягування лаунчера"
+
+#~ msgid "Complete rewrite 🎉️"
+#~ msgstr "Повністю переписано🎉️"
