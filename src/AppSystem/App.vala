@@ -9,6 +9,9 @@ public class Dock.App : Object {
     public const string UNINSTALL_ACTION = "uninstall";
     public const string VIEW_ACTION = "view-in-appcenter";
 
+    public const string OPEN_RECENT_ACTION = "open-recent";
+    private const int MAX_RECENT_ITEMS = 5;
+
     private const string SWITCHEROO_ACTION = "switcheroo";
     private const string APP_ACTION = "action.%s";
 
@@ -50,6 +53,8 @@ public class Dock.App : Object {
 
     public SimpleActionGroup app_action_group { get; construct; }
     public Menu app_action_menu { get; construct; }
+    // Oculus (oculus/dock-extras): recent documents of this app, refreshed when the menu is about to open.
+    public Menu recent_menu { get; private set; default = new Menu (); }
 
     public GLib.GenericArray<Window> windows { get; private owned set; } // Ordered by stacking order with topmost at 0
 
@@ -95,6 +100,21 @@ public class Dock.App : Object {
             );
         }
 
+        var open_recent_action = new SimpleAction (OPEN_RECENT_ACTION, VariantType.STRING);
+        open_recent_action.activate.connect ((parameter) => {
+            var context = Gdk.Display.get_default ().get_app_launch_context ();
+            context.set_timestamp (Gdk.CURRENT_TIME);
+            launched ();
+            try {
+                var uris = new List<string> ();
+                uris.append (parameter.get_string ());
+                app_info.launch_uris (uris, context);
+            } catch (Error e) {
+                warning ("Could not open recent item with %s: %s", app_info.get_id (), e.message);
+            }
+        });
+        app_action_group.add_action (open_recent_action);
+
         foreach (var action in app_info.list_actions ()) {
             var simple_action = new SimpleAction (APP_ACTION.printf (action), null);
             simple_action.activate.connect ((instance, variant) => {
@@ -130,6 +150,83 @@ public class Dock.App : Object {
         WindowSystem.get_default ().notify["active-workspace"].connect (() => {
             notify_property ("running-on-active-workspace");
         });
+    }
+
+    private static Settings? privacy_settings = null;
+
+    private static bool recent_files_enabled () {
+        if (!Gtk.Settings.get_default ().gtk_recent_files_enabled) {
+            return false;
+        }
+
+        if (privacy_settings == null) {
+            var source = SettingsSchemaSource.get_default ();
+            if (source != null && source.lookup ("org.gnome.desktop.privacy", true) != null) {
+                privacy_settings = new Settings ("org.gnome.desktop.privacy");
+            }
+        }
+
+        return privacy_settings == null || privacy_settings.get_boolean ("remember-recent-files");
+    }
+
+    private bool recent_info_is_ours (Gtk.RecentInfo info) {
+        var our_exec = app_info.get_executable ();
+        var our_exec_name = our_exec != null ? Path.get_basename (our_exec) : null;
+
+        foreach (unowned var name in info.get_applications ()) {
+            if (name == app_info.get_name () || name == app_info.get_display_name ()) {
+                return true;
+            }
+
+            string? exec = null;
+            uint count = 0;
+            GLib.DateTime? stamp = null;
+            if (our_exec_name == null || !info.get_application_info (name, out exec, out count, out stamp)) {
+                continue;
+            }
+
+            if (exec != null) {
+                // Recent files store the full command line, e.g. "gimp-2.10 %u"
+                var command = exec.strip ().split (" ")[0];
+                if (Path.get_basename (command.replace ("'", "").replace ("\"", "")) == our_exec_name) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Rebuilds {@link recent_menu} from Gtk.RecentManager (the same store Files and Slingshot read).
+     * Oculus downstream: elementary's dock has no recent items and avoids Zeitgeist.
+     */
+    public void refresh_recent_items () {
+        recent_menu.remove_all ();
+
+        if (!recent_files_enabled ()) {
+            return;
+        }
+
+        var matching = new GLib.List<Gtk.RecentInfo> ();
+        foreach (unowned var info in Gtk.RecentManager.get_default ().get_items ()) {
+            if (info.is_local () && info.exists () && recent_info_is_ours (info)) {
+                matching.prepend (info);
+            }
+        }
+
+        matching.sort ((a, b) => b.get_modified ().compare (a.get_modified ()));
+
+        uint shown = 0;
+        foreach (unowned var info in matching) {
+            if (shown++ >= MAX_RECENT_ITEMS) {
+                break;
+            }
+
+            var item = new MenuItem (info.get_display_name (), null);
+            item.set_action_and_target_value (ACTION_PREFIX + OPEN_RECENT_ACTION, new Variant.string (info.get_uri ()));
+            recent_menu.append_item (item);
+        }
     }
 
     private static void on_app_launched (AppInfo info, Variant platform_data) {

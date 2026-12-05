@@ -85,6 +85,7 @@ public class Dock.Launcher : BaseItem {
 
         var menu = new Menu ();
         menu.append_section (null, app.app_action_menu);
+        menu.append_section (_("Recent"), app.recent_menu);
         menu.append_section (null, shell_section);
 
         popover_menu = new Gtk.PopoverMenu.from_model (menu) {
@@ -227,6 +228,7 @@ public class Dock.Launcher : BaseItem {
             touch_only = true
         };
         long_press.pressed.connect (() => {
+            app.refresh_recent_items ();
             popover_menu.popup ();
             popover_tooltip.popdown ();
         });
@@ -296,6 +298,7 @@ public class Dock.Launcher : BaseItem {
                 }
                 break;
             case Gdk.BUTTON_SECONDARY:
+                app.refresh_recent_items ();
                 popover_menu.popup ();
                 popover_tooltip.popdown ();
                 break;
