@@ -59,6 +59,7 @@ public class Dock.App : Object {
     public GLib.GenericArray<Window> windows { get; private owned set; } // Ordered by stacking order with topmost at 0
 
     private static Dock.SwitcherooControl switcheroo_control;
+    private int switcheroo_menu_index = -1;
     private GLib.SimpleAction uninstall_action;
     private GLib.SimpleAction view_action;
 
@@ -94,10 +95,12 @@ public class Dock.App : Object {
 
             app_action_group.add_action (switcheroo_action);
 
-            app_action_menu.append (
-                _("Open with %s Graphics").printf (switcheroo_control.get_gpu_name (prefers_nondefault_gpu)),
-                ACTION_PREFIX + SWITCHEROO_ACTION
-            );
+            switcheroo_menu_index = (int) app_action_menu.get_n_items ();
+            update_switcheroo_menu_item ();
+
+            // The graphics card an app uses depends on the power state and the user's per-app choice, so the
+            // offered alternative has to follow them.
+            GpuPreference.get_default ().changed.connect (update_switcheroo_menu_item);
         }
 
         var open_recent_action = new SimpleAction (OPEN_RECENT_ACTION, VariantType.STRING);
@@ -239,16 +242,41 @@ public class Dock.App : Object {
         Gnome.start_systemd_scope.begin (name, pid, null, null, null);
     }
 
+    // The id the user's graphics choices are stored under (the Flatpak app id, without ".desktop")
+    private string gpu_app_id () {
+        var id = app_info.get_id () ?? "";
+        return id.has_suffix (".desktop") ? id.substring (0, id.length - ".desktop".length) : id;
+    }
+
+    // Whether this app runs on the default (integrated) GPU right now
+    private bool uses_default_gpu () {
+        return GpuPreference.get_default ().use_default_gpu (gpu_app_id (), prefers_nondefault_gpu);
+    }
+
+    // The menu offers the *other* graphics card than the one the app normally uses at the moment
+    private void update_switcheroo_menu_item () {
+        if (switcheroo_menu_index < 0 || switcheroo_menu_index > app_action_menu.get_n_items ()) {
+            return;
+        }
+
+        if (switcheroo_menu_index < app_action_menu.get_n_items ()) {
+            app_action_menu.remove (switcheroo_menu_index);
+        }
+
+        app_action_menu.insert (
+            switcheroo_menu_index,
+            _("Open with %s Graphics").printf (switcheroo_control.get_gpu_name (!uses_default_gpu ())),
+            ACTION_PREFIX + SWITCHEROO_ACTION
+        );
+    }
+
     public void launch (AppLaunchContext context, string? action = null, bool use_preferred_gpu = true) {
         launched ();
 
         context.launched.connect (App.on_app_launched);
 
-        if (use_preferred_gpu) {
-            switcheroo_control.apply_gpu_environment (context, !prefers_nondefault_gpu);
-        } else {
-            switcheroo_control.apply_gpu_environment (context, prefers_nondefault_gpu);
-        }
+        // use_preferred_gpu = false is the "Open with ... Graphics" menu action: the other card, just this once
+        switcheroo_control.apply_gpu_environment (context, use_preferred_gpu ? uses_default_gpu () : !uses_default_gpu ());
 
         try {
             if (action != null) {
@@ -274,7 +302,7 @@ public class Dock.App : Object {
 
         context.launched.connect (App.on_app_launched);
 
-        switcheroo_control.apply_gpu_environment (context, !prefers_nondefault_gpu);
+        switcheroo_control.apply_gpu_environment (context, uses_default_gpu ());
 
         if ("new-window" in app_info.list_actions ()) {
             app_info.launch_action ("new-window", context);
