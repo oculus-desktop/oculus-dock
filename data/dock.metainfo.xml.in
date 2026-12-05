@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright 2024 elementary, Inc. <contact@elementary.io> -->
 <component>
-  <id>io.elementary.dock</id>
-  <translation type="gettext">io.elementary.dock</translation>
+  <id>com.oculusdesktop.dock</id>
+  <translation type="gettext">com.oculusdesktop.dock</translation>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0</project_license>
   <compulsory_for_desktop>Pantheon</compulsory_for_desktop>
@@ -24,6 +24,11 @@
   <project_group>Oculus Desktop</project_group>
 
   <releases>
+    <release version="27.0" date="2026-12-05" urgency="medium">
+      <description>
+        <p>Part of Oculus Desktop 27.0.</p>
+      </description>
+    </release>
     <release version="8.3.3" date="2026-05-01" urgency="medium">
       <description>
         <p>Updated translations</p>

@@ -131,7 +131,7 @@ public class Dock.App : Object {
             app_action_group.add_action (simple_action);
         }
 
-        if (Environment.find_program_in_path ("io.elementary.appcenter") != null) {
+        if (Environment.find_program_in_path ("com.oculusdesktop.software") != null) {
             uninstall_action = new SimpleAction (UNINSTALL_ACTION, null);
             uninstall_action.activate.connect (action_uninstall);
 

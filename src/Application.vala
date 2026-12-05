@@ -5,7 +5,7 @@
 
 public class Dock.Application : Gtk.Application {
     public Application () {
-        Object (application_id: "io.elementary.dock");
+        Object (application_id: "com.oculusdesktop.dock");
     }
 
     protected override void startup () {

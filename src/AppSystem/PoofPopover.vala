@@ -8,7 +8,7 @@ public class Dock.PoofPopover : Gtk.Popover {
     private int poof_frames;
 
     construct {
-        var texture = Gdk.Texture.from_resource ("/io/elementary/dock/poof.svg");
+        var texture = Gdk.Texture.from_resource ("/com/oculusdesktop/dock/poof.svg");
 
         var poof_size = texture.width;
         poof_frames = (int) Math.floor (texture.height / poof_size);

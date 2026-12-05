@@ -1,7 +1,7 @@
 project(
-  'io.elementary.dock',
+  'com.oculusdesktop.dock',
   'vala', 'c',
-  version: '8.3.3',
+  version: '27.0',
   meson_version: '>=0.58'
 )
 

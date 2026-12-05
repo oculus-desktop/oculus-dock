@@ -29,7 +29,7 @@ public class Dock.WindowDragManager : Object {
 
     private async void connect_to_dbus () {
         try {
-            provider = yield Bus.get_proxy (SESSION, "io.elementary.gala", "/io/elementary/gala");
+            provider = yield Bus.get_proxy (SESSION, "com.oculusdesktop.gala", "/com/oculusdesktop/gala");
             provider.enter.connect (on_enter);
             provider.motion.connect (on_motion);
             provider.leave.connect (on_leave);
