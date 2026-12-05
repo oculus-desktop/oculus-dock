@@ -10,18 +10,18 @@
   <icon type="stock">preferences-desktop</icon>
   <name>Dock</name>
   <summary>Launch apps and switch between them</summary>
+  <description>
+    <p>Based on upstream work by elementary, Inc.</p>
+  </description>
 
-  <url type="homepage">https://elementary.io/</url>
-  <url type="bugtracker">https://github.com/elementary/dock/issues</url>
-  <url type="donation">https://elementary.io/get-involved#funding</url>
-  <url type="help">https://github.com/elementary/dock/discussions/categories/q-a</url>
-  <url type="translate">https://l10n.elementary.io/engage/desktop/</url>
+  <url type="homepage">https://oculusdesktop.com/</url>
+  <url type="bugtracker">https://github.com/oculus-desktop/os-image/issues</url>
+  <url type="help">https://oculusdesktop.com/help</url>
 
-  <developer id="org.elementaryos">
-    <name>elementary, Inc.</name>
+  <developer id="com.oculusdesktop">
+    <name>Oculus Desktop Project</name>
   </developer>
-  <project_group>elementary</project_group>
-  <update_contact>contact_at_elementary.io</update_contact>
+  <project_group>Oculus Desktop</project_group>
 
   <releases>
     <release version="8.3.3" date="2026-05-01" urgency="medium">
@@ -29,8 +29,8 @@
         <p>Updated translations</p>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/dock/issues/559">Crash randomly when opening</issue>
-        <issue url="https://github.com/elementary/dock/issues/438">Launch background apps when clicking on their row</issue>
+        <issue>Crash randomly when opening</issue>
+        <issue>Launch background apps when clicking on their row</issue>
       </issues>
     </release>
 
@@ -39,9 +39,9 @@
         <p>Updated translations</p>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/dock/issues/467">Uninstall Menu Item</issue>
-        <issue url="https://github.com/elementary/dock/issues/468">Add View in AppCenter menu item</issue>
-        <issue url="https://github.com/elementary/dock/issues/533">Give workspaces an activate state/animation</issue>
+        <issue>Uninstall Menu Item</issue>
+        <issue>Add View in AppCenter menu item</issue>
+        <issue>Give workspaces an activate state/animation</issue>
       </issues>
     </release>
 
@@ -50,11 +50,11 @@
         <p>Updated translations</p>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/dock/issues/455">Background tasks: no menu</issue>
-        <issue url="https://github.com/elementary/dock/issues/486">Add super number shortcuts to tooltips</issue>
-        <issue url="https://github.com/elementary/dock/issues/505">No app tooltip shows when Hide Dock is set to Never while using Wayland</issue>
-        <issue url="https://github.com/elementary/dock/issues/520">"Keep in Dock" Not Working For Most Applications</issue>
-        <issue url="https://github.com/elementary/dock/issues/527">Drag and drop an app window into the workspace switcher</issue>
+        <issue>Background tasks: no menu</issue>
+        <issue>Add super number shortcuts to tooltips</issue>
+        <issue>No app tooltip shows when Hide Dock is set to Never while using Wayland</issue>
+        <issue>"Keep in Dock" Not Working For Most Applications</issue>
+        <issue>Drag and drop an app window into the workspace switcher</issue>
       </issues>
     </release>
 
@@ -63,10 +63,10 @@
         <p>Updated translations</p>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/dock/issues/259">Dock is sometimes hard to see</issue>
-        <issue url="https://github.com/elementary/dock/issues/341">Increase actionable area of an app icon all way to the screen edge</issue>
-        <issue url="https://github.com/elementary/dock/issues/399">Workspace icons are a little larger than normal</issue>
-        <issue url="https://github.com/elementary/dock/issues/465">Replace dock bubble animation</issue>
+        <issue>Dock is sometimes hard to see</issue>
+        <issue>Increase actionable area of an app icon all way to the screen edge</issue>
+        <issue>Workspace icons are a little larger than normal</issue>
+        <issue>Replace dock bubble animation</issue>
       </issues>
     </release>
 
@@ -75,13 +75,13 @@
         <p>Updated translations</p>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/dock/issues/29">Show ToolTips instantly</issue>
-        <issue url="https://github.com/elementary/dock/issues/99">Show apps icons if apps are running in the background but have no open windows</issue>
-        <issue url="https://github.com/elementary/dock/issues/324">Show tooltips on top of the dock</issue>
-        <issue url="https://github.com/elementary/dock/issues/305">Shake app icon when new window can't be opened</issue>
-        <issue url="https://github.com/elementary/dock/issues/351">When Dock is always visible, change window maximize behavior to place window bottom edge above dock top edge</issue>
-        <issue url="https://github.com/elementary/dock/issues/422">Dock item tooltips appear behind the dock</issue>
-        <issue url="https://github.com/elementary/dock/issues/432">Reordering applications in the dock causes them to shake until closed</issue>
+        <issue>Show ToolTips instantly</issue>
+        <issue>Show apps icons if apps are running in the background but have no open windows</issue>
+        <issue>Show tooltips on top of the dock</issue>
+        <issue>Shake app icon when new window can't be opened</issue>
+        <issue>When Dock is always visible, change window maximize behavior to place window bottom edge above dock top edge</issue>
+        <issue>Dock item tooltips appear behind the dock</issue>
+        <issue>Reordering applications in the dock causes them to shake until closed</issue>
       </issues>
     </release>
 
@@ -106,9 +106,9 @@
         <p>Fix dock bounds when hide mode is 'Never'</p>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/dock/issues/366">App with multiple instances opened is shown with a single dot</issue>
-        <issue url="https://github.com/elementary/dock/issues/391">Crash when animations are disabled</issue>
-        <issue url="https://github.com/elementary/dock/issues/400">Dock block larger area than what it is</issue>
+        <issue>App with multiple instances opened is shown with a single dot</issue>
+        <issue>Crash when animations are disabled</issue>
+        <issue>Dock block larger area than what it is</issue>
       </issues>
     </release>
 
@@ -117,10 +117,10 @@
         <p>Updated translations</p>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/dock/issues/275">app bounce clips app icon</issue>
-        <issue url="https://github.com/elementary/dock/issues/317">Multitasking view bouncing continues for far too long</issue>
-        <issue url="https://github.com/elementary/dock/issues/321">The dots of active apps on the dock sometimes appear touching the icons without proper spacing</issue>
-        <issue url="https://github.com/elementary/dock/issues/331">Respect Reduce Transparency setting</issue>
+        <issue>app bounce clips app icon</issue>
+        <issue>Multitasking view bouncing continues for far too long</issue>
+        <issue>The dots of active apps on the dock sometimes appear touching the icons without proper spacing</issue>
+        <issue>Respect Reduce Transparency setting</issue>
       </issues>
     </release>
 
@@ -131,12 +131,12 @@
         <p>Hide badges, progressbars, and running indicators while dragging a launcher</p>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/dock/issues/171">Icon animation or other feedback during slow launch</issue>
-        <issue url="https://github.com/elementary/dock/issues/242">Clicking a launcher almost always registers a scroll</issue>
-        <issue url="https://github.com/elementary/dock/issues/276">Changing Dock size left the dock with extra empty space</issue>
-        <issue url="https://github.com/elementary/dock/issues/279">Dock using too much CPU/RAM</issue>
-        <issue url="https://github.com/elementary/dock/issues/284">Hide notification badges when Do Not Disturb is on</issue>
-        <issue url="https://github.com/elementary/dock/issues/289">Drag running app to pin</issue>
+        <issue>Icon animation or other feedback during slow launch</issue>
+        <issue>Clicking a launcher almost always registers a scroll</issue>
+        <issue>Changing Dock size left the dock with extra empty space</issue>
+        <issue>Dock using too much CPU/RAM</issue>
+        <issue>Hide notification badges when Do Not Disturb is on</issue>
+        <issue>Drag running app to pin</issue>
       </issues>
     </release>
 
@@ -145,8 +145,8 @@
         <p>Complete rewrite 🎉️</p>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/dock/issues/30">Improve visibility and contrast of running indicators (dots)</issue>
-        <issue url="https://github.com/elementary/dock/issues/42">AppCenter icon forces itself into plank when there is an update, cannot be removed</issue>
+        <issue>Improve visibility and contrast of running indicators (dots)</issue>
+        <issue>AppCenter icon forces itself into plank when there is an update, cannot be removed</issue>
       </issues>
     </release>
   </releases>

@@ -1,6 +1,8 @@
 # Dock
 
-A quick app launcher and window switcher for Pantheon
+A quick app launcher and window switcher for Oculus Desktop.
+
+Based on upstream work by elementary, Inc. ([elementary/dock](https://github.com/elementary/dock)).
 
 ## Building, Testing, and Installation
 

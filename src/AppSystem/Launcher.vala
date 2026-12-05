@@ -80,7 +80,7 @@ public class Dock.Launcher : BaseItem {
 
         if (Environment.find_program_in_path ("io.elementary.appcenter") != null) {
             shell_section.append (_("Uninstall"), App.ACTION_PREFIX + App.UNINSTALL_ACTION);
-            shell_section.append (_("View in AppCenter"), App.ACTION_PREFIX + App.VIEW_ACTION);
+            shell_section.append (_("View in Software"), App.ACTION_PREFIX + App.VIEW_ACTION);
         }
 
         var menu = new Menu ();

@@ -451,7 +451,7 @@ public class Dock.App : Object {
                 AppInfo.launch_default_for_uri_async.end (res);
             } catch (Error error) {
                 var message_dialog = new Granite.MessageDialog.with_image_from_icon_name (
-                    "Unable to open %s in AppCenter".printf (app_info.get_display_name ()),
+                    "Unable to open %s in Software".printf (app_info.get_display_name ()),
                     "",
                     "dialog-error",
                     Gtk.ButtonsType.CLOSE
