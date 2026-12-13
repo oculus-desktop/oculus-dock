@@ -276,7 +276,9 @@ public class Dock.App : Object {
         context.launched.connect (App.on_app_launched);
 
         // use_preferred_gpu = false is the "Open with ... Graphics" menu action: the other card, just this once
-        switcheroo_control.apply_gpu_environment (context, use_preferred_gpu ? uses_default_gpu () : !uses_default_gpu ());
+        switcheroo_control.apply_gpu_environment (
+            context, use_preferred_gpu ? uses_default_gpu () : !uses_default_gpu (), gpu_app_id ()
+        );
 
         try {
             if (action != null) {
@@ -302,7 +304,7 @@ public class Dock.App : Object {
 
         context.launched.connect (App.on_app_launched);
 
-        switcheroo_control.apply_gpu_environment (context, uses_default_gpu ());
+        switcheroo_control.apply_gpu_environment (context, uses_default_gpu (), gpu_app_id ());
 
         if ("new-window" in app_info.list_actions ()) {
             app_info.launch_action ("new-window", context);

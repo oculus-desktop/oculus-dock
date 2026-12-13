@@ -33,7 +33,8 @@ public class Dock.SwitcherooControl : Object {
         }
     }
 
-    public void apply_gpu_environment (AppLaunchContext context, bool use_default_gpu) {
+    /** app_id: the app being launched, without ".desktop". */
+    public void apply_gpu_environment (AppLaunchContext context, bool use_default_gpu, string app_id) {
         if (dbus == null) {
             warning ("Could not apply discrete GPU environment, switcheroo-control not available");
             return;
@@ -56,6 +57,10 @@ public class Dock.SwitcherooControl : Object {
                 for (int i = 0; environment_set[i] != null; i = i + 2) {
                     context.setenv (environment_set[i], environment_set[i + 1] );
                 }
+
+                // Steam's and Lutris's startup scripts replace GPU variables left over from whoever started them, so
+                // they have to be told that these were chosen for them
+                context.setenv ("OCULUS_GPU_APP", app_id);
 
                 return;
             }
