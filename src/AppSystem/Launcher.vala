@@ -83,10 +83,16 @@ public class Dock.Launcher : BaseItem {
             shell_section.append (_("View in Software"), App.ACTION_PREFIX + App.VIEW_ACTION);
         }
 
+        var quit_item = new MenuItem (_("Quit"), App.ACTION_PREFIX + App.QUIT_ACTION);
+        quit_item.set_attribute_value ("hidden-when", "action-disabled");
+        var quit_section = new Menu ();
+        quit_section.append_item (quit_item);
+
         var menu = new Menu ();
         menu.append_section (null, app.app_action_menu);
         menu.append_section (_("Recent"), app.recent_menu);
         menu.append_section (null, shell_section);
+        menu.append_section (null, quit_section);
 
         popover_menu = new Gtk.PopoverMenu.from_model (menu) {
             autohide = true,

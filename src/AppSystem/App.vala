@@ -8,6 +8,7 @@ public class Dock.App : Object {
     public const string ACTION_PREFIX = ACTION_GROUP_PREFIX + ".";
     public const string UNINSTALL_ACTION = "uninstall";
     public const string VIEW_ACTION = "view-in-appcenter";
+    public const string QUIT_ACTION = "quit";
 
     public const string OPEN_RECENT_ACTION = "open-recent";
     private const int MAX_RECENT_ITEMS = 5;
@@ -130,6 +131,13 @@ public class Dock.App : Object {
             });
             app_action_group.add_action (simple_action);
         }
+
+        // Disabled while the app isn't running, which also hides the menu item
+        var quit_action = new SimpleAction (QUIT_ACTION, null);
+        quit_action.set_enabled (false);
+        quit_action.activate.connect (quit);
+        app_action_group.add_action (quit_action);
+        notify["running"].connect (() => quit_action.set_enabled (running));
 
         if (Environment.find_program_in_path ("com.oculusdesktop.software") != null) {
             uninstall_action = new SimpleAction (UNINSTALL_ACTION, null);
@@ -429,6 +437,22 @@ public class Dock.App : Object {
             timer_id = 0;
             current_windows = null;
             return Source.REMOVE;
+        });
+    }
+
+    // Gala closes the windows and offers to force quit the app if they stay open
+    private void quit () {
+        unowned var desktop_integration = WindowSystem.get_default ().desktop_integration;
+        if (desktop_integration == null) {
+            return;
+        }
+
+        desktop_integration.quit_app.begin (app_info.get_id (), (obj, res) => {
+            try {
+                desktop_integration.quit_app.end (res);
+            } catch (Error e) {
+                warning ("Could not quit %s: %s", app_info.get_id (), e.message);
+            }
         });
     }
 
