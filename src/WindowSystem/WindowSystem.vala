@@ -26,8 +26,8 @@
         try {
             desktop_integration = yield GLib.Bus.get_proxy<Dock.DesktopIntegration> (
                 SESSION,
-                "org.pantheon.gala",
-                "/org/pantheon/gala/DesktopInterface"
+                "com.oculusdesktop.gala.DesktopIntegration",
+                "/com/oculusdesktop/gala/DesktopIntegration"
             );
 
             yield sync_windows ();
