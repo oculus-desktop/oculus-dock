@@ -13,6 +13,12 @@ public class Dock.Window : GLib.Object {
     public int64 time_appeared_on_workspace { get; private set; default = 0; }
     public bool on_all_workspaces { get; private set; default = false; }
 
+    public string title { get; private set; default = ""; }
+    // The icon the app gave this window itself (xdg-toplevel-icon), by name or as a PNG
+    public string? own_icon_name { get; private set; default = null; }
+    public Bytes? own_icon_png { get; private set; default = null; }
+    public bool has_own_icon { get { return own_icon_name != null || own_icon_png != null; } }
+
     public GLib.Icon icon { get; private set; default = new GLib.ThemedIcon ("application-default-icon"); }
 
     public Window (uint64 uid) {
@@ -39,6 +45,13 @@ public class Dock.Window : GLib.Object {
         if ("on-all-workspaces" in properties) {
             on_all_workspaces = (bool) properties["on-all-workspaces"];
         }
+
+        if ("title" in properties) {
+            title = properties["title"].get_string ();
+        }
+
+        own_icon_name = "icon-name" in properties ? properties["icon-name"].get_string () : null;
+        own_icon_png = "icon-png" in properties ? properties["icon-png"].get_data_as_bytes () : null;
 
         var app_info = new GLib.DesktopAppInfo (app_id);
         if (app_info != null) {

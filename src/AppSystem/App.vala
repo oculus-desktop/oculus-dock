@@ -32,6 +32,13 @@ public class Dock.App : Object {
     public bool pinned { get; construct set; }
     public GLib.DesktopAppInfo app_info { get; construct; }
 
+    /**
+     * What Gala calls the app. The desktop file id for a normal app. An app without a desktop file, shown
+     * because its window has an icon of its own, has no desktop file id, so it has the id of its window.
+     */
+    public string id { get; construct; }
+    public bool synthetic { get; construct; default = false; }
+
     public bool count_visible { get; private set; default = false; }
     public int64 current_count { get; private set; default = 0; }
     public bool progress_visible { get; set; default = false; }
@@ -66,8 +73,8 @@ public class Dock.App : Object {
 
     private string appstream_comp_id = "";
 
-    public App (GLib.DesktopAppInfo app_info, bool pinned) {
-        Object (app_info: app_info, pinned: pinned);
+    public App (GLib.DesktopAppInfo app_info, bool pinned, string? id = null, bool synthetic = false) {
+        Object (app_info: app_info, pinned: pinned, id: id ?? app_info.get_id (), synthetic: synthetic);
     }
 
     static construct {
@@ -296,7 +303,7 @@ public class Dock.App : Object {
             } else if (windows.length == 1) {
                 WindowSystem.get_default ().desktop_integration.focus_window.begin (windows[0].uid);
             } else if (WindowSystem.get_default ().desktop_integration != null) {
-                WindowSystem.get_default ().desktop_integration.show_windows_for.begin (app_info.get_id ());
+                WindowSystem.get_default ().desktop_integration.show_windows_for.begin (id);
             }
         } catch (Error e) {
             critical (e.message);
@@ -447,11 +454,11 @@ public class Dock.App : Object {
             return;
         }
 
-        desktop_integration.quit_app.begin (app_info.get_id (), (obj, res) => {
+        desktop_integration.quit_app.begin (id, (obj, res) => {
             try {
                 desktop_integration.quit_app.end (res);
             } catch (Error e) {
-                warning ("Could not quit %s: %s", app_info.get_id (), e.message);
+                warning ("Could not quit %s: %s", id, e.message);
             }
         });
     }
@@ -490,6 +497,10 @@ public class Dock.App : Object {
     }
 
     private async void on_appcenter_dbus_changed () {
+        if (synthetic) {
+            return;
+        }
+
         var appcenter = Dock.AppCenter.get_default ();
         if (appcenter.dbus != null) {
             try {

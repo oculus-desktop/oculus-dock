@@ -43,17 +43,17 @@ public class Dock.AppSystem : Object, UnityClient {
         WindowSystem.get_default ().notify["windows"].connect (sync_windows);
     }
 
-    private App add_app (DesktopAppInfo app_info, bool pinned) {
-        var app = new App (app_info, pinned);
+    private App add_app (DesktopAppInfo app_info, bool pinned, string? id = null, bool synthetic = false) {
+        var app = new App (app_info, pinned, id, synthetic);
         app.removed.connect (remove_app);
         app.notify["pinned"].connect (save_pinned);
-        id_to_app[app_info.get_id ()] = app;
+        id_to_app[app.id] = app;
         apps_store.append (app);
         return app;
     }
 
     private void remove_app (App app) {
-        id_to_app.remove (app.app_info.get_id ());
+        id_to_app.remove (app.id);
 
         uint pos;
         if (apps_store.find (app, out pos)) {
@@ -72,8 +72,8 @@ public class Dock.AppSystem : Object, UnityClient {
 
         for (uint i = 0; i < apps_store.get_n_items (); i++) {
             var app = (App) apps_store.get_item (i);
-            if (app.pinned) {
-                new_pinned_ids += app.app_info.get_id ();
+            if (app.pinned && !app.synthetic) {
+                new_pinned_ids += app.id;
             }
         }
 
@@ -88,11 +88,19 @@ public class Dock.AppSystem : Object, UnityClient {
             App? app = id_to_app[window.app_id];
             if (app == null) {
                 var app_info = new GLib.DesktopAppInfo (window.app_id);
-                if (app_info == null) {
+                if (app_info != null) {
+                    app = add_app (app_info, false);
+                } else if (window.has_own_icon) {
+                    // No desktop file, but the window has an icon of its own: that is what the Dock shows
+                    app_info = create_window_app_info (window);
+                    if (app_info == null) {
+                        continue;
+                    }
+
+                    app = add_app (app_info, false, window.app_id, true);
+                } else {
                     continue;
                 }
-
-                app = add_app (app_info, false);
             }
 
             var window_list = app_window_list.get (app);
@@ -109,6 +117,36 @@ public class Dock.AppSystem : Object, UnityClient {
             app.update_windows (app_window_list[app]);
             app_window_list.remove (app);
         }
+    }
+
+    /** An app info for an app without a desktop file, with the icon and the title of its window. */
+    private GLib.DesktopAppInfo? create_window_app_info (Window window) {
+        string? icon = window.own_icon_name;
+
+        if (icon == null && window.own_icon_png != null) {
+            var dir = Path.build_filename (Environment.get_user_cache_dir (), "oculus-dock", "window-icons");
+            var path = Path.build_filename (dir, "%s.png".printf (window.app_id.replace (":", "-")));
+            try {
+                DirUtils.create_with_parents (dir, 0700);
+                FileUtils.set_data (path, window.own_icon_png.get_data ());
+                icon = path;
+            } catch (Error e) {
+                warning ("Could not save the icon of a window: %s", e.message);
+            }
+        }
+
+        if (icon == null) {
+            return null;
+        }
+
+        var key_file = new KeyFile ();
+        key_file.set_string ("Desktop Entry", "Type", "Application");
+        key_file.set_string ("Desktop Entry", "Name", window.title != "" ? window.title : window.app_id);
+        key_file.set_string ("Desktop Entry", "Exec", "true");
+        key_file.set_string ("Desktop Entry", "Icon", icon);
+        key_file.set_boolean ("Desktop Entry", "NoDisplay", true);
+
+        return new GLib.DesktopAppInfo.from_keyfile (key_file);
     }
 
     public App? add_app_for_id (string app_id) {

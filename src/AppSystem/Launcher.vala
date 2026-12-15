@@ -76,9 +76,11 @@ public class Dock.Launcher : BaseItem {
         insert_action_group (App.ACTION_GROUP_PREFIX, app.app_action_group);
 
         var shell_section = new Menu ();
-        shell_section.append (_("Keep in Dock"), ACTION_PREFIX + PINNED_ACTION);
+        if (!app.synthetic) {
+            shell_section.append (_("Keep in Dock"), ACTION_PREFIX + PINNED_ACTION);
+        }
 
-        if (Environment.find_program_in_path ("com.oculusdesktop.software") != null) {
+        if (!app.synthetic && Environment.find_program_in_path ("com.oculusdesktop.software") != null) {
             shell_section.append (_("Uninstall"), App.ACTION_PREFIX + App.UNINSTALL_ACTION);
             shell_section.append (_("View in Software"), App.ACTION_PREFIX + App.VIEW_ACTION);
         }
