@@ -35,6 +35,11 @@ public class Dock.AppSystem : Object, UnityClient {
 
     public async void load () {
         foreach (string app_id in settings.get_strv ("launchers")) {
+            // Skip IDs that are saved more than once
+            if (app_id in id_to_app) {
+                continue;
+            }
+
             var app_info = new GLib.DesktopAppInfo (app_id);
             add_app (app_info, true);
         }

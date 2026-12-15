@@ -147,7 +147,14 @@
             return false;
         });
 
+        // The dock is mapped again when the monitors change, so only load on the first time
+        var loaded = false;
         map.connect (() => {
+            if (loaded) {
+                return;
+            }
+
+            loaded = true;
             AppSystem.get_default ().load.begin ();
             background_item.load ();
 #if WORKSPACE_SWITCHER
