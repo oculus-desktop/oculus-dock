@@ -13,14 +13,13 @@
 
     <request name="destroy" type="destructor"/>
 
-    <request name="make_desktop">
-      <description summary="put a toplevel on the desktop of a monitor">
-        Keep the surface below all windows and on all workspaces, covering the monitor. The compositor
-        positions and sizes it. The surface must already be a mapped toplevel.
+    <!-- Opcode 1 was make_desktop, for an xdg_toplevel. Desktop surfaces are now layer surfaces
+         (oculus_surface_extras_v1.make_desktop). The slot stays so that the opcodes of the requests below do
+         not change. -->
+    <request name="removed_make_desktop">
+      <description summary="removed, do not use">
+        Removed. Sending this request is a protocol error.
       </description>
-
-      <arg name="surface" type="object" interface="wl_surface"/>
-      <arg name="connector" type="string" summary="connector name of the monitor, or empty for the primary one"/>
     </request>
 
     <request name="set_launcher_key">
