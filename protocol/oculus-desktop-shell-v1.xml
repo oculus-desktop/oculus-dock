@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<protocol name="oculus_desktop_shell_v1">
+  <copyright>
+    SPDX-License-Identifier: GPL-3.0-or-later
+    SPDX-FileCopyrightText: 2026 Oculus Desktop
+  </copyright>
+
+  <interface name="oculus_desktop_shell_v1" version="2">
+    <description summary="surfaces drawn on the desktop">
+      Lets a shell client draw on the desktop itself: above the wallpaper and below every window.
+      Downstream only.
+    </description>
+
+    <request name="destroy" type="destructor"/>
+
+    <request name="make_desktop">
+      <description summary="put a toplevel on the desktop of a monitor">
+        Keep the surface below all windows and on all workspaces, covering the monitor. The compositor
+        positions and sizes it. The surface must already be a mapped toplevel.
+      </description>
+
+      <arg name="surface" type="object" interface="wl_surface"/>
+      <arg name="connector" type="string" summary="connector name of the monitor, or empty for the primary one"/>
+    </request>
+
+    <request name="set_launcher_key">
+      <description summary="let the launcher key show the desktop">
+        While enabled, and while a surface is on the primary desktop, the keys that open the applications
+        menu show the desktop instead: the windows of the workspace are minimized, and pressing the key
+        again brings them back.
+      </description>
+
+      <arg name="enabled" type="uint" summary="1 to enable, 0 to disable"/>
+    </request>
+
+    <request name="get_surface_extras" since="2">
+      <description summary="get the shell behavior of a layer surface">
+        Gives access to the behavior that wlr-layer-shell does not cover, for a surface that has the
+        zwlr_layer_surface_v1 role. Shell clients (the dock, panels) use it next to wlr-layer-shell.
+      </description>
+      <arg name="id" type="new_id" interface="oculus_surface_extras_v1"/>
+      <arg name="surface" type="object" interface="wl_surface"/>
+    </request>
+  </interface>
+
+  <interface name="oculus_surface_extras_v1" version="2">
+    <description summary="shell behavior of a layer surface"/>
+    <request name="destroy" type="destructor"/>
+
+    <enum name="hide_mode">
+      <description summary="when the surface hides">
+        The surface hides itself out of the way of windows, and shows again on request of the user.
+      </description>
+      <entry name="never" value="0" summary="never hide"/>
+      <entry name="maximized_focus_window" value="1" summary="hide when the focused window is maximized"/>
+      <entry name="overlapping_focus_window" value="2" summary="hide when the focused window overlaps the surface"/>
+      <entry name="overlapping_window" value="3" summary="hide when any window overlaps the surface"/>
+      <entry name="always" value="4" summary="always hide, and only show if requested by the user"/>
+    </enum>
+
+    <request name="set_hide_mode">
+      <description summary="set when the surface hides">
+        Tell the shell when to hide the surface. For a surface that never hides, keep the mode "never" and use
+        the exclusive zone of wlr-layer-shell to keep windows out of its way.
+      </description>
+      <arg name="hide_mode" type="uint" enum="hide_mode"/>
+    </request>
+
+    <request name="request_visible_in_multitasking_view">
+      <description summary="show the surface in the multitasking view">
+        Tell the shell that the surface would like to stay visible in the multitasking view.
+      </description>
+    </request>
+
+    <request name="set_content_insets">
+      <description summary="the part of the surface that is the panel">
+        A panel often has transparent room around what is visible (for shadows or for icons that bounce). These
+        are the distances from the edges of the surface to the panel proper. The shell uses the rest to decide when
+        windows overlap the panel, and how far the panel has to slide to hide.
+      </description>
+      <arg name="left" type="uint"/>
+      <arg name="right" type="uint"/>
+      <arg name="top" type="uint"/>
+      <arg name="bottom" type="uint"/>
+    </request>
+
+    <request name="add_blur">
+      <description summary="blur behind the surface">
+        Tell the shell to blur what is behind the surface, inset by the given distances from its edges and with
+        rounded corners of the given radius. GTK 4.24 keeps the one ext-background-effect-v1 object a surface can
+        have for itself, so toolkit clients use this request instead.
+      </description>
+      <arg name="left" type="uint"/>
+      <arg name="right" type="uint"/>
+      <arg name="top" type="uint"/>
+      <arg name="bottom" type="uint"/>
+      <arg name="clip_radius" type="uint"/>
+    </request>
+
+    <request name="remove_blur">
+      <description summary="remove the blur"/>
+    </request>
+  </interface>
+</protocol>

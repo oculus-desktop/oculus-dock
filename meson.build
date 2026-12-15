@@ -33,10 +33,13 @@ adw_dep = dependency('libadwaita-1')
 gnome_desktop_dep = dependency('gnome-desktop-4')
 m_dep = cc.find_library('m')
 wl_client_dep = dependency('wayland-client')
+gtk_layer_shell_dep = dependency('gtk4-layer-shell-0')
 
 subdir('protocol')
 
+# gtk4-layer-shell has to be linked before libwayland-client, or it can't hook into it
 dependencies = [
+    gtk_layer_shell_dep,
     gio_dep,
     gio_unix_dep,
     glib_dep,
@@ -48,7 +51,7 @@ dependencies = [
     gnome_desktop_dep,
     m_dep,
     wl_client_dep,
-    pantheon_desktop_shell_dep
+    oculus_desktop_shell_dep
 ]
 
 gnome.post_install(glib_compile_schemas: true)
