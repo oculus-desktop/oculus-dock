@@ -84,6 +84,14 @@
       <arg name="bottom" type="uint"/>
     </request>
 
+    <request name="make_desktop">
+      <description summary="the surface is the desktop of its output">
+        Marks a layer surface as the desktop of its output (the Home Screen). It is drawn above the wallpaper and below
+        every window, and the shell shows it when the user asks for the desktop. The client puts it on the background
+        layer, anchored on all edges, with an exclusive zone of -1.
+      </description>
+    </request>
+
     <request name="add_blur">
       <description summary="blur behind the surface">
         Tell the shell to blur what is behind the surface, inset by the given distances from its edges and with
