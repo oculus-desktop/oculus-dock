@@ -30,6 +30,12 @@
       </description>
     </release>
 
+    <release version="9.1.0" date="2026-12-14" urgency="medium">
+      <description>
+        <p>Updated translations</p>
+      </description>
+    </release>
+
     <release version="9.0.0" date="2026-12-07" urgency="medium">
       <description>
         <p>Updated translations</p>
