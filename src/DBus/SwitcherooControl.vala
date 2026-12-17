@@ -29,7 +29,21 @@ public class Dock.SwitcherooControl : Object {
 
     public bool has_dual_gpu {
         get {
-            return dbus.has_dual_gpu;
+            return dbus.has_dual_gpu && gpu_choice_allowed ();
+        }
+    }
+
+    /**
+     * False when /usr/libexec/oculus-gpu-mode says an app can't usefully run on either GPU: NVIDIA draws everything,
+     * or no monitor is plugged into the integrated GPU. Without that file (no NVIDIA graphics) there is no limit.
+     */
+    private static bool gpu_choice_allowed () {
+        try {
+            string contents;
+            FileUtils.get_contents ("/run/oculus/gpu-mode.json", out contents);
+            return !contents.contains ("\"gpu_choice\":false");
+        } catch (FileError e) {
+            return true;
         }
     }
 
