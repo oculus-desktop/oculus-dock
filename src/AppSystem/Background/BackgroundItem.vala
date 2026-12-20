@@ -44,9 +44,7 @@ public class Dock.BackgroundItem : BaseIconGroup {
             position = TOP,
             child = box
         };
-        // We need to set offset because dock window's height is 1px larger than its visible area
-        // If we don't do that, the struts prevent popover from showing
-        popover_menu.set_offset (0, -1);
+        popover_menu.set_offset (0, POPOVER_OFFSET_Y);
         popover_menu.add_css_class (Granite.STYLE_CLASS_MENU);
         popover_menu.set_parent (this);
 

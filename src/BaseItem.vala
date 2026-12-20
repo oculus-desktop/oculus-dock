@@ -80,6 +80,9 @@ public class Dock.BaseItem : Gtk.Box {
     // Motion events have to be handled in children because of popover menu
     protected Gtk.Popover popover_tooltip;
     protected Gtk.Popover popover_menu;
+    // Popovers anchor to the top of the item, so skip its empty top margin. They stay 1px above the dock
+    // because the dock window's exclusive zone is 1px larger than its visible area.
+    protected const int POPOVER_OFFSET_Y = TopMargin.SIZE - 1;
 
     private int drag_offset_x = 0;
     private int drag_offset_y = 0;
@@ -117,9 +120,7 @@ public class Dock.BaseItem : Gtk.Box {
             focusable = false,
             has_arrow = false
         };
-        // We need to set offset because dock window's height is 1px larger than its visible area
-        // If we don't do that, the struts prevent tooltip from showing
-        popover_tooltip.set_offset (0, -1);
+        popover_tooltip.set_offset (0, POPOVER_OFFSET_Y);
         popover_tooltip.set_parent (this);
 
         bind_property ("tooltip-text", tooltip_label, "label");
