@@ -33,8 +33,20 @@ public class Dock.AppSystem : Object, UnityClient {
         return id_to_app[id];
     }
 
+    // Apps that were replaced by another one under a new ID: a launcher saved before keeps working, and is saved again
+    // under the new ID. Only when the new app is installed, so the old one stays pinned until then.
+    private string replaced_app_id (string id) {
+        if (id == "org.gnome.Epiphany.desktop" && new DesktopAppInfo ("com.oculusdesktop.web.desktop") != null) {
+            return "com.oculusdesktop.web.desktop";
+        }
+
+        return id;
+    }
+
     public async void load () {
-        foreach (string app_id in settings.get_strv ("launchers")) {
+        foreach (string saved_id in settings.get_strv ("launchers")) {
+            var app_id = replaced_app_id (saved_id);
+
             // Skip IDs that are saved more than once
             if (app_id in id_to_app) {
                 continue;
