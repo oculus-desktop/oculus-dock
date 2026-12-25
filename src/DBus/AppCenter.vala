@@ -51,7 +51,8 @@ public class Dock.AppCenter : Object {
         });
     }
 
-    private void name_vanished_callback (DBusConnection connection, string name) {
+    // No connection when there is no bus at all
+    private void name_vanished_callback (DBusConnection? connection, string name) {
         dbus = null;
     }
 }

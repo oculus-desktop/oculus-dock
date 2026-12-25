@@ -92,7 +92,8 @@ public class Dock.Unity : Object {
         debug ("%s acquired", name);
     }
 
-    private static void handle_name_lost (DBusConnection conn, string name) {
+    // No connection when there is no bus at all
+    private static void handle_name_lost (DBusConnection? conn, string name) {
         if (conn == null) {
             warning ("%s failed", name);
         } else {

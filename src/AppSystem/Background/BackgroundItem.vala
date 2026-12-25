@@ -15,11 +15,14 @@ public class Dock.BackgroundItem : BaseIconGroup {
         var background_monitor = new BackgroundMonitor ();
         Object (
             monitor: background_monitor,
-            icons: new Gtk.MapListModel (background_monitor.background_apps, (app) => {
-                return ((BackgroundApp) app).icon;
-            }),
+            icons: new Gtk.MapListModel (background_monitor.background_apps, get_app_icon),
             reorderable: false
         );
+    }
+
+    // Static: a lambda here would take a reference on self before there is one
+    private static Object get_app_icon (owned Object app) {
+        return ((BackgroundApp) app).icon;
     }
 
     construct {

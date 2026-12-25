@@ -166,7 +166,6 @@ private void other_programs_add_and_remove_launchers () {
 }
 
 private void windows_show_as_running_apps () {
-    tolerate_known_fault ();
     var alpha = "org.example.Alpha.desktop";
     set_windows ({
         make_window (1, alpha, 0, true),
@@ -201,7 +200,6 @@ private void windows_show_as_running_apps () {
 }
 
 private void workspaces_are_listed () {
-    tolerate_known_fault ();
     var workspaces = Dock.WorkspaceSystem.get_default ().workspaces;
     wait_for (() => all (manager, typeof (Dock.WorkspaceIconGroup)).length == 2, "two workspaces");
     var first = (Dock.Workspace) workspaces.get_item (0);
@@ -439,7 +437,6 @@ private void shortcuts_start_the_nth_launcher () {
 }
 
 private void background_apps_can_be_ended () {
-    tolerate_known_fault ();
     assert_cmpuint (all (manager, typeof (Dock.BackgroundItem)).length, CompareOperator.EQ, 0);
     fakes.monitor.set_apps (fakes.connection, { "org.example.Hidden", "org.example.Stubborn", "org.example.Hidden", "gone" });
     wait_for (() => all (manager, typeof (Dock.BackgroundItem)).length == 1, "the background apps item");
@@ -463,7 +460,6 @@ private void background_apps_can_be_ended () {
 }
 
 private void closed_windows_leave_only_pinned_apps () {
-    tolerate_known_fault ();
     set_windows ({}, 1);
     var system = Dock.AppSystem.get_default ();
     wait_for (() => all (manager, typeof (Dock.Launcher)).length == 2, "only the pinned launchers");
@@ -481,15 +477,15 @@ private void icon_size_resizes_the_items () {
     settings.reset ("icon-size");
 }
 
-private bool is_known_fault (string message) {
-    return "g_object_ref:" in message || "g_object_unref:" in message;
-}
-
-// GLib forgets this handler at the start of every test case, so the cases that make or drop items call it
-private void tolerate_known_fault () {
-    Test.log_set_fatal_handler ((domain, level, message) => {
-        return !(domain == "GLib-GObject" && is_known_fault (message));
-    });
+private void losing_the_bus_is_only_a_warning () {
+    Test.expect_message (null, LogLevelFlags.LEVEL_WARNING, "*com.canonical.Unity failed*");
+    try {
+        session_bus.close_sync ();
+    } catch (Error e) {
+        error (e.message);
+    }
+    settle (300);
+    Test.assert_expected_messages ();
 }
 
 public static int main (string[] args) {
@@ -539,18 +535,6 @@ public static int main (string[] args) {
     Test.init (ref args);
     Log.set_always_fatal (LogLevelFlags.LEVEL_ERROR | LogLevelFlags.LEVEL_CRITICAL);
 
-    // BackgroundItem and WorkspaceIconGroup make their icon models before chaining up, so the map function takes a
-    // reference on a self that is still null. That one critical is a known fault of the program; all others fail.
-    Log.set_handler (
-        "GLib-GObject", LogLevelFlags.LEVEL_CRITICAL | LogLevelFlags.FLAG_FATAL,
-        (domain, level, message) => {
-            if (!is_known_fault (message)) {
-                Log.default_handler (domain, level, message);
-            }
-        }
-    );
-    tolerate_known_fault ();
-
     fakes = new Fakes (bus.get_bus_address ());
 
     write_desktop_file (
@@ -583,9 +567,6 @@ public static int main (string[] args) {
     Dock.GalaDBus.init.begin ();
     Dock.Unity.get_default ().add_client (Dock.AppSystem.get_default ());
 
-    // Connected before the items exist: the workspaces give up if they ask for the window manager any earlier
-    wait_for (() => Dock.WindowSystem.get_default ().desktop_integration != null, "the window manager");
-
     manager = new Dock.ItemManager ();
     window = new Gtk.Window () {
         child = manager,
@@ -609,6 +590,8 @@ public static int main (string[] args) {
     Test.add_func ("/dock/background-apps", background_apps_can_be_ended);
     Test.add_func ("/dock/windows-closed", closed_windows_leave_only_pinned_apps);
     Test.add_func ("/dock/launchers-icon-size", icon_size_resizes_the_items);
+    // Closes the session bus, so it stays last
+    Test.add_func ("/dock/bus-lost", losing_the_bus_is_only_a_warning);
 
     var result = Test.run ();
     // Leaving at once: tearing the dock down while the private bus goes away only raises noise. GTestDBus has a

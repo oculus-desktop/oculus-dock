@@ -13,9 +13,7 @@ public class Dock.WorkspaceIconGroup : BaseIconGroup, WorkspaceItem {
     public WorkspaceIconGroup (Workspace workspace) {
         var additional_icons = new GLib.ListStore (typeof (GLib.Icon));
 
-        var workspace_icons = new Gtk.MapListModel (workspace.windows, (window) => {
-            return ((Window) window).icon;
-        });
+        var workspace_icons = new Gtk.MapListModel (workspace.windows, get_window_icon);
 
         var icon_sources_list_store = new GLib.ListStore (typeof (GLib.ListModel));
         icon_sources_list_store.append (additional_icons);
@@ -28,6 +26,11 @@ public class Dock.WorkspaceIconGroup : BaseIconGroup, WorkspaceItem {
             additional_icons: additional_icons,
             icons: flatten_model
         );
+    }
+
+    // Static: a lambda here would take a reference on self before there is one
+    private static Object get_window_icon (owned Object window) {
+        return ((Window) window).icon;
     }
 
     construct {

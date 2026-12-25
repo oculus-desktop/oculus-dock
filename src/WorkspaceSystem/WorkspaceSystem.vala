@@ -97,7 +97,8 @@ public class Dock.WorkspaceSystem : Object {
 
     private async int get_n_workspaces () {
         if (WindowSystem.get_default ().desktop_integration == null) {
-            critical ("DesktopIntegration is null");
+            // Not connected yet: the windows change once it is, and they are synced again
+            debug ("DesktopIntegration is null");
             return 0;
         }
 
