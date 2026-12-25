@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Stand-ins for the desktop's schemas, with only the keys the dock reads -->
+<schemalist>
+  <schema path="/io/elementary/desktop/wm/keybindings/" id="io.elementary.desktop.wm.keybindings">
+    <key type="as" name="switch-to-workspace-last"><default>['&lt;Super&gt;End']</default></key>
+  </schema>
+  <schema path="/io/elementary/notifications/" id="io.elementary.notifications">
+    <key type="b" name="do-not-disturb"><default>false</default></key>
+  </schema>
+  <schema path="/io/elementary/settings-daemon/graphics/" id="io.elementary.settings-daemon.graphics">
+    <key type="a{s(ss)}" name="app-gpu"><default>{}</default></key>
+  </schema>
+</schemalist>

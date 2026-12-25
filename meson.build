@@ -59,3 +59,20 @@ gnome.post_install(glib_compile_schemas: true)
 subdir('data')
 subdir('po')
 subdir('src')
+
+# Declared here because the program's sources are in several folders under src
+test_sources = []
+foreach source : dock_sources
+    if source.full_path().split('/')[-1] != 'Application.vala'
+        test_sources += source
+    endif
+endforeach
+
+test_program = executable(
+    'test-dock',
+    gresource, test_sources, files('tests' / 'dock-test.vala', 'tests' / 'fakes.vala'),
+    dependencies: dependencies,
+    build_by_default: false
+)
+
+subdir('tests')

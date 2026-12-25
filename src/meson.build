@@ -36,10 +36,12 @@ sources = [
     'WorkspaceSystem' / 'WorkspaceSystem.vala'
 ]
 
+dock_sources = files(sources)
+
 executable(
     meson.project_name(),
     gresource,
-    sources,
+    dock_sources,
     dependencies: dependencies,
     install: true
 )
