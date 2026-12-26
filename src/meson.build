@@ -27,6 +27,7 @@ sources = [
     'DBus' / 'Unity.vala',
     'DBus' / 'WindowDragManager.vala',
     'WindowSystem' / 'DesktopIntegration.vala',
+    'WindowSystem' / 'IconPublisher.vala',
     'WindowSystem' / 'Window.vala',
     'WindowSystem' / 'WindowSystem.vala',
     'WorkspaceSystem' / 'DynamicWorkspaceItem.vala',

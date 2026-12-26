@@ -6,6 +6,9 @@
  public class Dock.ItemManager : Gtk.Box {
     private static Settings settings;
 
+    private ItemGroup app_group;
+    private IconPublisher icon_publisher;
+
     public Launcher? added_launcher { get; set; default = null; }
 
 #if WORKSPACE_SWITCHER
@@ -18,7 +21,7 @@
     }
 
     construct {
-        var app_group = new ItemGroup (AppSystem.get_default ().apps, (obj) => new Launcher ((App) obj));
+        app_group = new ItemGroup (AppSystem.get_default ().apps, (obj) => new Launcher ((App) obj));
         app_group.reorder_requested.connect (AppSystem.get_default ().reorder_app);
 
         var background_item = new BackgroundItem ();
@@ -147,6 +150,12 @@
             return false;
         });
 
+        icon_publisher = new IconPublisher (collect_icon_geometries);
+        AppSystem.get_default ().apps.items_changed.connect (() => icon_publisher.queue ());
+        WindowSystem.get_default ().notify["windows"].connect (() => icon_publisher.queue ());
+        WindowSystem.get_default ().notify["desktop-integration"].connect (() => icon_publisher.queue ());
+        settings.changed["icon-size"].connect (() => icon_publisher.queue ());
+
         // The dock is mapped again when the monitors change, so only load on the first time
         var loaded = false;
         map.connect (() => {
@@ -161,5 +170,43 @@
             WorkspaceSystem.get_default ().load.begin ();
 #endif
         });
+    }
+
+    public override void size_allocate (int width, int height, int baseline) {
+        base.size_allocate (width, height, baseline);
+        icon_publisher.queue ();
+    }
+
+    /** One entry for each window that has an icon in the dock. */
+    private DesktopIntegration.IconGeometry[] collect_icon_geometries () {
+        DesktopIntegration.IconGeometry[] geometries = {};
+        unowned var window = get_root () as Gtk.Window;
+        if (window == null) {
+            return geometries;
+        }
+
+        for (var child = app_group.get_first_child (); child != null; child = child.get_next_sibling ()) {
+            unowned var launcher = child as Launcher;
+            if (launcher == null) {
+                continue;
+            }
+
+            Graphene.Rect bounds;
+            if (!launcher.get_icon_bounds (window, out bounds)) {
+                continue;
+            }
+
+            foreach (unowned var app_window in launcher.app.windows) {
+                geometries += DesktopIntegration.IconGeometry () {
+                    uid = app_window.uid,
+                    x = (int) Math.roundf (bounds.origin.x),
+                    y = (int) Math.roundf (bounds.origin.y),
+                    width = (int) Math.roundf (bounds.size.width),
+                    height = (int) Math.roundf (bounds.size.height)
+                };
+            }
+        }
+
+        return geometries;
     }
 }

@@ -286,6 +286,21 @@ public class Dock.Launcher : BaseItem {
         remove_dnd_cycle ();
     }
 
+    /** Where the icon is in the surface of `window`; false while it is not laid out. */
+    public bool get_icon_bounds (Gtk.Window window, out Graphene.Rect bounds) {
+        // The overlay holds the icon still while it bounces, which only changes how it is drawn
+        if (!visible || !animatable_overlay.compute_bounds (window, out bounds) || bounds.size.width <= 0) {
+            bounds = {};
+            return false;
+        }
+
+        double x, y;
+        window.get_surface_transform (out x, out y);
+        bounds.origin.x += (float) x;
+        bounds.origin.y += (float) y;
+        return true;
+    }
+
     private void on_click_released (int n_press, double x, double y) {
         var event_display = gesture_click.get_current_event ().get_display ();
         var context = event_display.get_app_launch_context ();

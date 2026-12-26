@@ -497,6 +497,80 @@ private void icon_size_resizes_the_items () {
     settings.reset ("icon-size");
 }
 
+private Dock.DesktopIntegration.IconGeometry[] icons () {
+    int n_calls;
+    return fakes.integration.get_icons (out n_calls);
+}
+
+private int icon_calls () {
+    int n_calls;
+    fakes.integration.get_icons (out n_calls);
+    return n_calls;
+}
+
+private Dock.DesktopIntegration.IconGeometry? icon_of (uint64 uid) {
+    foreach (unowned var icon in icons ()) {
+        if (icon.uid == uid) {
+            return icon;
+        }
+    }
+    return null;
+}
+
+// Longer than the dock waits before it sends the positions
+private void let_icons_settle () {
+    settle (1200);
+}
+
+private void the_shell_is_told_where_the_icons_are () {
+    show_windows ();
+    wait_for (() => icons ().length == 5, "an icon for every window with a launcher");
+    let_icons_settle ();
+
+    // Both windows of one app go into the same icon, and another app's into its own
+    var first = icon_of (1);
+    var second = icon_of (2);
+    var gamma = icon_of (3);
+    assert_cmpint (first.x, CompareOperator.EQ, second.x);
+    assert_cmpint (first.y, CompareOperator.EQ, second.y);
+    assert_cmpint (gamma.x, CompareOperator.GT, first.x);
+    assert_cmpint (first.width, CompareOperator.GT, 0);
+    assert_cmpint (first.width, CompareOperator.EQ, first.height);
+    assert_true (icon_of (6) == null);
+
+    // Changes that move nothing are not sent again
+    var calls = icon_calls ();
+    show_windows ();
+    let_icons_settle ();
+    assert_cmpint (icon_calls (), CompareOperator.EQ, calls);
+
+    // A burst of changes is sent once, with where things ended up
+    var settings = new Settings ("io.elementary.dock");
+    settings.set_int ("icon-size", 56);
+    settings.set_int ("icon-size", 64);
+    wait_for (() => icon_of (1).width == 64, "the larger icons");
+    let_icons_settle ();
+    assert_cmpint (icon_calls (), CompareOperator.EQ, calls + 1);
+    assert_cmpint (icon_of (3).x, CompareOperator.GT, gamma.x);
+
+    set_windows ({}, 1);
+    wait_for (() => icons ().length == 0, "no icons");
+}
+
+private void a_shell_without_icon_positions_is_no_trouble () {
+    fakes.integration.refuse_icons (true);
+    var calls = icon_calls ();
+    show_windows ();
+    wait_for (() => icon_calls () > calls, "the refused call");
+    let_icons_settle ();
+
+    // What was refused is sent again at the next change
+    fakes.integration.refuse_icons (false);
+    calls = icon_calls ();
+    show_windows ();
+    wait_for (() => icon_calls () > calls && icons ().length == 5, "the positions");
+}
+
 private void losing_the_bus_is_only_a_warning () {
     Test.expect_message (null, LogLevelFlags.LEVEL_WARNING, "*com.canonical.Unity failed*");
     try {
@@ -636,6 +710,8 @@ public static int main (string[] args) {
     suite.add (new TestCase ("background-apps", set_up, (fixture) => background_apps_can_be_ended (), tear_down));
     suite.add (new TestCase ("windows-closed", set_up, (fixture) => closed_windows_leave_only_pinned_apps (), tear_down));
     suite.add (new TestCase ("launchers-icon-size", set_up, (fixture) => icon_size_resizes_the_items (), tear_down));
+    suite.add (new TestCase ("windows-icon-positions", set_up, (fixture) => the_shell_is_told_where_the_icons_are (), tear_down));
+    suite.add (new TestCase ("windows-icon-positions-old-shell", set_up, (fixture) => a_shell_without_icon_positions_is_no_trouble (), tear_down));
     TestSuite.get_root ().add_suite ((owned) suite);
     // Closes the session bus, so it stays last and has no fixture, which needs that bus
     Test.add_func ("/dock/bus-lost", losing_the_bus_is_only_a_warning);

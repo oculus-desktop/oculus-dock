@@ -33,6 +33,36 @@ public class FakeIntegration : Object {
         active_workspace_changed ();
     }
 
+    private Dock.DesktopIntegration.IconGeometry[] icons = {};
+    private int icon_calls = 0;
+    private bool no_icons = false;
+
+    public void set_icon_geometries (Dock.DesktopIntegration.IconGeometry[] geometries) throws Error {
+        lock (windows) {
+            icon_calls++;
+            if (no_icons) {
+                throw new DBusError.UNKNOWN_METHOD ("No such method");
+            }
+            icons = geometries;
+        }
+    }
+
+    // As a shell from before the method would answer
+    [DBus (visible = false)]
+    public void refuse_icons (bool refuse) {
+        lock (windows) {
+            no_icons = refuse;
+        }
+    }
+
+    [DBus (visible = false)]
+    public Dock.DesktopIntegration.IconGeometry[] get_icons (out int n_calls) {
+        lock (windows) {
+            n_calls = icon_calls;
+            return icons;
+        }
+    }
+
     public Dock.DesktopIntegration.Window[] get_windows () throws Error {
         lock (windows) {
             return windows;

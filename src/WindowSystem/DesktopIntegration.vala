@@ -16,6 +16,15 @@ public interface Dock.DesktopIntegration : GLib.Object {
         GLib.HashTable<string, Variant> properties;
     }
 
+    /** Where the icon of a window is, relative to the dock's surface */
+    public struct IconGeometry {
+        uint64 uid;
+        int x;
+        int y;
+        int width;
+        int height;
+    }
+
     public abstract uint version { get; default = 1; }
 
     public signal void running_applications_changed ();
@@ -32,5 +41,6 @@ public interface Dock.DesktopIntegration : GLib.Object {
     public abstract async int get_n_workspaces () throws GLib.DBusError, GLib.IOError;
     public abstract async int get_active_workspace () throws GLib.DBusError, GLib.IOError;
     public abstract async void quit_app (string app_id) throws GLib.DBusError, GLib.IOError;
+    public abstract async void set_icon_geometries (IconGeometry[] geometries) throws GLib.DBusError, GLib.IOError;
     public abstract async void reorder_workspace (int index, int new_index) throws GLib.DBusError, GLib.IOError;
 }
