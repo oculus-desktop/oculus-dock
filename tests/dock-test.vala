@@ -714,6 +714,10 @@ public static int main (string[] args) {
     suite.add (new TestCase ("windows-icon-positions-old-shell", set_up, (fixture) => a_shell_without_icon_positions_is_no_trouble (), tear_down));
     TestSuite.get_root ().add_suite ((owned) suite);
     // Closes the session bus, so it stays last and has no fixture, which needs that bus
+    Test.add_func ("/dock/theme-colors", () => {
+        var provider = Dock.ThemeColors.add_fallbacks (Gdk.Display.get_default ());
+        assert_true (provider.to_string ().contains ("dock_bg_color"));
+    });
     Test.add_func ("/dock/bus-lost", losing_the_bus_is_only_a_warning);
 
     var result = Test.run ();

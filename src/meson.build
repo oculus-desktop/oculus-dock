@@ -8,6 +8,7 @@ sources = [
     'ItemGroup.vala',
     'ItemManager.vala',
     'MainWindow.vala',
+    'ThemeColors.vala',
     'RenderNodeWalker.vala',
     'TopMargin.vala',
     'AppSystem' / 'App.vala',

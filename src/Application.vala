@@ -12,6 +12,8 @@ public class Dock.Application : Gtk.Application {
         base.startup ();
 
         Granite.init ();
+        ThemeColors.add_fallbacks (Gdk.Display.get_default ());
+
         ShellKeyGrabber.init ();
         GalaDBus.init.begin ();
     }
