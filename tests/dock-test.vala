@@ -123,6 +123,19 @@ private void set_windows (owned Dock.DesktopIntegration.Window[] windows, int n_
     settle (300);
 }
 
+// Two workspaces of windows, for the cases that need the dock to have some
+private void show_windows () {
+    set_windows ({
+        make_window (1, "org.example.Alpha.desktop", 0, true),
+        make_window (2, "org.example.Alpha.desktop", 1),
+        make_window (3, "org.example.Gamma.desktop", 1),
+        make_window (4, "x11:tool", 0, false, "utilities-terminal"),
+        make_window (5, "x11:painted", 0, false, null, true),
+        make_window (6, "no.such.app")
+    }, 3);
+    wait_for (() => launcher_for ("x11:painted") != null, "the running launchers");
+}
+
 private void pinned_apps_become_launchers () {
     wait_for (() => launcher_for ("org.example.Beta.desktop") != null, "the pinned launchers");
     var system = Dock.AppSystem.get_default ();
@@ -167,16 +180,7 @@ private void other_programs_add_and_remove_launchers () {
 
 private void windows_show_as_running_apps () {
     var alpha = "org.example.Alpha.desktop";
-    set_windows ({
-        make_window (1, alpha, 0, true),
-        make_window (2, alpha, 1),
-        make_window (3, "org.example.Gamma.desktop", 1),
-        make_window (4, "x11:tool", 0, false, "utilities-terminal"),
-        make_window (5, "x11:painted", 0, false, null, true),
-        make_window (6, "no.such.app")
-    }, 3);
-
-    wait_for (() => launcher_for ("x11:painted") != null, "the running launchers");
+    show_windows ();
     assert_true (app (alpha).running);
     assert_cmpint (app (alpha).windows.length, CompareOperator.EQ, 2);
     assert_true (launcher_for (alpha).state == Dock.BaseItem.State.ACTIVE);
@@ -200,6 +204,7 @@ private void windows_show_as_running_apps () {
 }
 
 private void workspaces_are_listed () {
+    show_windows ();
     // The "new workspace" button names Gala's new key, and the old one with an older Gala
     var button = (Dock.DynamicWorkspaceIcon) all (manager, typeof (Dock.DynamicWorkspaceIcon))[0];
     assert_true (button.tooltip_text.contains ("End"));
@@ -236,6 +241,7 @@ private void workspaces_are_listed () {
 }
 
 private void launching_starts_focuses_or_shows () {
+    show_windows ();
     var context = Gdk.Display.get_default ().get_app_launch_context ();
     fakes.calls.clear ();
     forget_starts ();
@@ -266,6 +272,8 @@ private void launching_starts_focuses_or_shows () {
 }
 
 private void new_instances_follow_the_desktop_file () {
+    // Gamma is not pinned: the dock only knows it while it has a window
+    show_windows ();
     var context = Gdk.Display.get_default ().get_app_launch_context ();
     forget_starts ();
     // Alpha has a NewWindow action, Beta says it has only one window, Gamma allows several
@@ -290,6 +298,21 @@ private string menu_label (Dock.App target, string action) {
     return "";
 }
 
+private void report_on_battery (bool on_battery) {
+    fakes.upower.on_battery = on_battery;
+    var properties = new VariantBuilder (new VariantType ("a{sv}"));
+    properties.add ("{sv}", "OnBattery", new Variant.boolean (on_battery));
+    string[] invalidated = {};
+    try {
+        fakes.connection.emit_signal (
+            null, "/org/freedesktop/UPower", "org.freedesktop.DBus.Properties", "PropertiesChanged",
+            new Variant ("(s@a{sv}^as)", "org.freedesktop.UPower", properties.end (), invalidated)
+        );
+    } catch (Error e) {
+        error (e.message);
+    }
+}
+
 private void graphics_choice_follows_settings_and_power () {
     var beta = app ("org.example.Beta.desktop");
     var preference = Dock.GpuPreference.get_default ();
@@ -304,18 +327,7 @@ private void graphics_choice_follows_settings_and_power () {
 
     var changed = false;
     var handler = preference.changed.connect (() => { changed = true; });
-    fakes.upower.on_battery = true;
-    var properties = new VariantBuilder (new VariantType ("a{sv}"));
-    properties.add ("{sv}", "OnBattery", new Variant.boolean (true));
-    string[] invalidated = {};
-    try {
-        fakes.connection.emit_signal (
-            null, "/org/freedesktop/UPower", "org.freedesktop.DBus.Properties", "PropertiesChanged",
-            new Variant ("(s@a{sv}^as)", "org.freedesktop.UPower", properties.end (), invalidated)
-        );
-    } catch (Error e) {
-        error (e.message);
-    }
+    report_on_battery (true);
     wait_for (() => changed, "the power change");
     preference.disconnect (handler);
     assert_true (preference.on_battery);
@@ -467,6 +479,7 @@ private void background_apps_can_be_ended () {
 }
 
 private void closed_windows_leave_only_pinned_apps () {
+    show_windows ();
     set_windows ({}, 1);
     var system = Dock.AppSystem.get_default ();
     wait_for (() => all (manager, typeof (Dock.Launcher)).length == 2, "only the pinned launchers");
@@ -495,6 +508,28 @@ private void losing_the_bus_is_only_a_warning () {
     Test.assert_expected_messages ();
 }
 
+/* The dock's singletons (its app list, windows and services) last as long as the program, so each case starts from the
+ * same state rather than from new objects: two pinned apps, no windows, plugged in and default settings */
+private void set_up (void* fixture) {
+    fakes.calls.clear ();
+    forget_starts ();
+}
+
+private void tear_down (void* fixture) {
+    set_windows ({}, 1);
+    fakes.integration.set_active (0);
+    fakes.monitor.set_apps (fakes.connection, {});
+    if (Dock.GpuPreference.get_default ().on_battery) {
+        report_on_battery (false);
+    }
+    new Settings ("io.elementary.settings-daemon.graphics").reset ("app-gpu");
+    new Settings ("io.elementary.dock.keybindings").reset ("launch-dock-1");
+    new Settings ("io.elementary.dock").reset ("icon-size");
+    wait_for (() => all (manager, typeof (Dock.Launcher)).length == 2
+        && all (manager, typeof (Dock.BackgroundItem)).length == 0, "the dock as it started");
+    settle (300);
+}
+
 public static int main (string[] args) {
     try {
         temp_dir = DirUtils.make_tmp ("dock-test-XXXXXX");
@@ -515,10 +550,14 @@ public static int main (string[] args) {
 
     // Starting the bus unsets DISPLAY, which GTK still needs to reach Xvfb
     var display = Environment.get_variable ("DISPLAY");
+    var wayland = Environment.get_variable ("WAYLAND_DISPLAY");
     var bus = new TestDBus (TestDBusFlags.NONE);
     bus.up ();
     if (display != null) {
         Environment.set_variable ("DISPLAY", display, true);
+    }
+    if (wayland != null) {
+        Environment.set_variable ("WAYLAND_DISPLAY", wayland, true);
     }
     // The system services the dock asks are fakes on the same private bus
     Environment.set_variable ("DBUS_SYSTEM_BUS_ADDRESS", bus.get_bus_address (), true);
@@ -582,26 +621,27 @@ public static int main (string[] args) {
     };
     window.present ();
 
-    // These share the dock's one app list, so they run in this order: one suite, so GLib keeps it
-    Test.add_func ("/dock/launchers-pinned", pinned_apps_become_launchers);
-    Test.add_func ("/dock/launchers-add-remove-reorder", other_programs_add_and_remove_launchers);
-    Test.add_func ("/dock/windows-running-apps", windows_show_as_running_apps);
-    Test.add_func ("/dock/windows-workspaces", workspaces_are_listed);
-    Test.add_func ("/dock/apps-launch", launching_starts_focuses_or_shows);
-    Test.add_func ("/dock/apps-new-instance", new_instances_follow_the_desktop_file);
-    Test.add_func ("/dock/apps-graphics", graphics_choice_follows_settings_and_power);
-    Test.add_func ("/dock/apps-launcher-entry", launcher_counts_come_over_dbus);
-    Test.add_func ("/dock/apps-uninstall", software_can_uninstall_what_it_knows);
-    Test.add_func ("/dock/apps-recent-files", recent_files_of_the_app_are_offered);
-    Test.add_func ("/dock/shortcuts", shortcuts_start_the_nth_launcher);
-    Test.add_func ("/dock/background-apps", background_apps_can_be_ended);
-    Test.add_func ("/dock/windows-closed", closed_windows_leave_only_pinned_apps);
-    Test.add_func ("/dock/launchers-icon-size", icon_size_resizes_the_items);
-    // Closes the session bus, so it stays last
+    var suite = new TestSuite ("dock");
+    suite.add (new TestCase ("launchers-pinned", set_up, (fixture) => pinned_apps_become_launchers (), tear_down));
+    suite.add (new TestCase ("launchers-add-remove-reorder", set_up, (fixture) => other_programs_add_and_remove_launchers (), tear_down));
+    suite.add (new TestCase ("windows-running-apps", set_up, (fixture) => windows_show_as_running_apps (), tear_down));
+    suite.add (new TestCase ("windows-workspaces", set_up, (fixture) => workspaces_are_listed (), tear_down));
+    suite.add (new TestCase ("apps-launch", set_up, (fixture) => launching_starts_focuses_or_shows (), tear_down));
+    suite.add (new TestCase ("apps-new-instance", set_up, (fixture) => new_instances_follow_the_desktop_file (), tear_down));
+    suite.add (new TestCase ("apps-graphics", set_up, (fixture) => graphics_choice_follows_settings_and_power (), tear_down));
+    suite.add (new TestCase ("apps-launcher-entry", set_up, (fixture) => launcher_counts_come_over_dbus (), tear_down));
+    suite.add (new TestCase ("apps-uninstall", set_up, (fixture) => software_can_uninstall_what_it_knows (), tear_down));
+    suite.add (new TestCase ("apps-recent-files", set_up, (fixture) => recent_files_of_the_app_are_offered (), tear_down));
+    suite.add (new TestCase ("shortcuts", set_up, (fixture) => shortcuts_start_the_nth_launcher (), tear_down));
+    suite.add (new TestCase ("background-apps", set_up, (fixture) => background_apps_can_be_ended (), tear_down));
+    suite.add (new TestCase ("windows-closed", set_up, (fixture) => closed_windows_leave_only_pinned_apps (), tear_down));
+    suite.add (new TestCase ("launchers-icon-size", set_up, (fixture) => icon_size_resizes_the_items (), tear_down));
+    TestSuite.get_root ().add_suite ((owned) suite);
+    // Closes the session bus, so it stays last and has no fixture, which needs that bus
     Test.add_func ("/dock/bus-lost", losing_the_bus_is_only_a_warning);
 
     var result = Test.run ();
-    // Leaving at once: tearing the dock down while the private bus goes away only raises noise. GTestDBus has a
-    // watcher of its own that stops the bus daemon when this process is gone.
+    // Leaving at once: tearing the dock down while the private bus goes away only raises noise
+    bus.stop ();
     Process.exit (result);
 }
