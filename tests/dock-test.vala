@@ -200,6 +200,13 @@ private void windows_show_as_running_apps () {
 }
 
 private void workspaces_are_listed () {
+    // The "new workspace" button names Gala's new key, and the old one with an older Gala
+    var button = (Dock.DynamicWorkspaceIcon) all (manager, typeof (Dock.DynamicWorkspaceIcon))[0];
+    assert_true (button.tooltip_text.contains ("End"));
+    assert_false (button.tooltip_text.contains ("F12"));
+    var older = SettingsSchemaSource.get_default ().lookup ("test.older-gala.keybindings", true);
+    assert_cmpstr (Dock.DynamicWorkspaceIcon.shortcut_key (older), CompareOperator.EQ, "switch-to-workspace-last");
+
     var workspaces = Dock.WorkspaceSystem.get_default ().workspaces;
     wait_for (() => all (manager, typeof (Dock.WorkspaceIconGroup)).length == 2, "two workspaces");
     var first = (Dock.Workspace) workspaces.get_item (0);

@@ -2,6 +2,11 @@
 <!-- Stand-ins for the desktop's schemas, with only the keys the dock reads -->
 <schemalist>
   <schema path="/io/elementary/desktop/wm/keybindings/" id="io.elementary.desktop.wm.keybindings">
+    <key type="as" name="switch-to-workspace-end"><default>['&lt;Super&gt;End']</default></key>
+    <key type="as" name="switch-to-workspace-last"><default>['&lt;Super&gt;F12']</default></key>
+  </schema>
+  <!-- The keys as an older Gala has them -->
+  <schema path="/test/older-gala/" id="test.older-gala.keybindings">
     <key type="as" name="switch-to-workspace-last"><default>['&lt;Super&gt;End']</default></key>
   </schema>
   <schema path="/io/elementary/notifications/" id="io.elementary.notifications">

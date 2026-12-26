@@ -23,7 +23,7 @@ public class Dock.DynamicWorkspaceIcon : ContainerItem, WorkspaceItem {
 
         child = image;
         tooltip_text = Granite.markup_accel_tooltip (
-            keybinding_settings.get_strv ("switch-to-workspace-last"),
+            keybinding_settings.get_strv (shortcut_key (keybinding_settings.settings_schema)),
             _("New Workspace")
         );
 
@@ -45,6 +45,11 @@ public class Dock.DynamicWorkspaceIcon : ContainerItem, WorkspaceItem {
 
         gesture_click.button = Gdk.BUTTON_PRIMARY;
         gesture_click.released.connect (switch_to_new_workspace);
+    }
+
+    // Gala renamed this key, as Mutter owns the old name. The Gala that is installed may be from either side of that.
+    public static unowned string shortcut_key (SettingsSchema gala) {
+        return gala.has_key ("switch-to-workspace-end") ? "switch-to-workspace-end" : "switch-to-workspace-last";
     }
 
     private void update_active_state () {
