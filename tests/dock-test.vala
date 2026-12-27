@@ -436,6 +436,53 @@ private void recent_files_of_the_app_are_offered () {
     }
 }
 
+private Gtk.EventController controller_of (Gtk.Widget widget, Type type) {
+    var controllers = widget.observe_controllers ();
+    for (var i = 0; i < controllers.get_n_items (); i++) {
+        var controller = (Gtk.EventController) controllers.get_item (i);
+        if (controller.get_type () == type) {
+            return controller;
+        }
+    }
+    error ("no %s", type.name ());
+}
+
+// What a launcher does with the pointer and a finger, and an app's own menu actions
+private void launchers_answer_input () {
+    var alpha = app ("org.example.Alpha.desktop");
+    var launcher = launcher_for ("org.example.Alpha.desktop");
+
+    var motion = controller_of (launcher, typeof (Gtk.EventControllerMotion));
+    Signal.emit_by_name (motion, "motion", 1.0, 1.0);
+    Signal.emit_by_name (motion, "leave");
+    settle (300);
+
+    Signal.emit_by_name (controller_of (launcher, typeof (Gtk.GestureLongPress)), "pressed", 1.0, 1.0);
+    settle (300);
+
+    bool handled = false;
+    Signal.emit_by_name (controller_of (launcher, typeof (Gtk.EventControllerScroll)), "scroll", 0.0, 1.0, out handled);
+    assert_true (handled == Gdk.EVENT_STOP);
+
+    launcher.notify_property ("moving");
+    launcher.notify_property ("state");
+
+    // It bounces while the app starts, and stops when it has not
+    alpha.launched ();
+    settle (1200);
+
+    forget_starts ();
+    var actions = alpha.app_action_menu;
+    for (var i = 0; i < actions.get_n_items (); i++) {
+        string name;
+        actions.get_item_attribute (i, Menu.ATTRIBUTE_ACTION, "s", out name);
+        if (name.has_prefix ("app-actions.action.")) {
+            alpha.app_action_group.activate_action (name.substring ("app-actions.".length), null);
+        }
+    }
+    wait_for (() => started ("alpha-new") != null, "its action");
+}
+
 private void shortcuts_start_the_nth_launcher () {
     fakes.calls.clear ();
     ShellKeyGrabber.init ();
@@ -480,7 +527,17 @@ private void background_apps_can_be_ended () {
 
 private void closed_windows_leave_only_pinned_apps () {
     show_windows ();
+
+    // The apps that leave with their windows are freed, and their launchers with them
+    var kept = 0;
+    foreach (unowned var id in new string[] { "x11:tool", "org.example.Gamma.desktop" }) {
+        kept += 2;
+        app (id).weak_ref (() => kept--);
+        launcher_for (id).weak_ref (() => kept--);
+    }
+
     set_windows ({}, 1);
+    wait_for (() => kept == 0, "the closed apps to be freed");
     var system = Dock.AppSystem.get_default ();
     wait_for (() => all (manager, typeof (Dock.Launcher)).length == 2, "only the pinned launchers");
     assert_cmpuint (system.apps.get_n_items (), CompareOperator.EQ, 2);
@@ -706,6 +763,7 @@ public static int main (string[] args) {
     suite.add (new TestCase ("apps-launcher-entry", set_up, (fixture) => launcher_counts_come_over_dbus (), tear_down));
     suite.add (new TestCase ("apps-uninstall", set_up, (fixture) => software_can_uninstall_what_it_knows (), tear_down));
     suite.add (new TestCase ("apps-recent-files", set_up, (fixture) => recent_files_of_the_app_are_offered (), tear_down));
+    suite.add (new TestCase ("launchers-input", set_up, (fixture) => launchers_answer_input (), tear_down));
     suite.add (new TestCase ("shortcuts", set_up, (fixture) => shortcuts_start_the_nth_launcher (), tear_down));
     suite.add (new TestCase ("background-apps", set_up, (fixture) => background_apps_can_be_ended (), tear_down));
     suite.add (new TestCase ("windows-closed", set_up, (fixture) => closed_windows_leave_only_pinned_apps (), tear_down));

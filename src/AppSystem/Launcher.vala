@@ -168,11 +168,8 @@ public class Dock.Launcher : BaseItem {
 
         // We have to destroy the progressbar when it is not needed otherwise it will
         // cause continuous layouting of the surface see https://github.com/elementary/dock/issues/279
-        progress_revealer.notify["child-revealed"].connect (() => {
-            if (!progress_revealer.child_revealed) {
-                progress_revealer.child = null;
-            }
-        });
+        // Methods, not closures over the launcher: its own widgets would keep it, and its app, for good
+        progress_revealer.notify["child-revealed"].connect (on_progress_revealed);
 
         app.launched.connect (animate_launch);
 
@@ -185,11 +182,7 @@ public class Dock.Launcher : BaseItem {
         ) {
             easing = EASE_OUT_BOUNCE
         };
-        bounce_down.done.connect (() => {
-            if (app.launching) {
-                Timeout.add_once (200, animate_launch);
-            }
-        });
+        bounce_down.done.connect (on_bounce_down_done);
 
         bounce_up = new Adw.TimedAnimation (
             animatable_overlay,
@@ -233,19 +226,12 @@ public class Dock.Launcher : BaseItem {
         var long_press = new Gtk.GestureLongPress () {
             touch_only = true
         };
-        long_press.pressed.connect (() => {
-            app.refresh_recent_items ();
-            popover_menu.popup ();
-            popover_tooltip.popdown ();
-        });
+        long_press.pressed.connect (on_long_press);
         add_controller (long_press);
 
         var scroll_controller = new Gtk.EventControllerScroll (VERTICAL);
         add_controller (scroll_controller);
-        scroll_controller.scroll.connect ((dx, dy) => {
-            app.next_window.begin (dy > 0);
-            return Gdk.EVENT_STOP;
-        });
+        scroll_controller.scroll.connect (on_scroll);
 
         bind_property ("icon-size", image, "pixel-size", SYNC_CREATE);
 
@@ -264,19 +250,45 @@ public class Dock.Launcher : BaseItem {
         app.notify["running"].connect (update_active_state);
         update_active_state ();
 
-        notify["moving"].connect (() => {
-            running_revealer.reveal_child = !moving && state != HIDDEN;
-        });
-
-        notify["state"].connect (() => {
-            running_revealer.reveal_child = (state != HIDDEN) && !moving;
-            running_revealer.sensitive = state == ACTIVE;
-        });
+        notify["moving"].connect (on_moving_changed);
+        notify["state"].connect (on_state_changed);
 
         var drop_controller_motion = new Gtk.DropControllerMotion ();
         add_controller (drop_controller_motion);
         drop_controller_motion.enter.connect (queue_dnd_cycle);
         drop_controller_motion.leave.connect (remove_dnd_cycle);
+    }
+
+    private void on_progress_revealed () {
+        if (!progress_revealer.child_revealed) {
+            progress_revealer.child = null;
+        }
+    }
+
+    private void on_bounce_down_done () {
+        if (app.launching) {
+            Timeout.add_once (200, animate_launch);
+        }
+    }
+
+    private void on_long_press () {
+        app.refresh_recent_items ();
+        popover_menu.popup ();
+        popover_tooltip.popdown ();
+    }
+
+    private bool on_scroll (double dx, double dy) {
+        app.next_window.begin (dy > 0);
+        return Gdk.EVENT_STOP;
+    }
+
+    private void on_moving_changed () {
+        running_revealer.reveal_child = !moving && state != HIDDEN;
+    }
+
+    private void on_state_changed () {
+        running_revealer.reveal_child = (state != HIDDEN) && !moving;
+        running_revealer.sensitive = state == ACTIVE;
     }
 
     ~Launcher () {

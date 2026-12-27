@@ -95,11 +95,7 @@ public class Dock.App : Object {
             prefers_nondefault_gpu = app_info.get_boolean ("PrefersNonDefaultGPU");
 
             var switcheroo_action = new SimpleAction (SWITCHEROO_ACTION, null);
-            switcheroo_action.activate.connect (() => {
-                var context = Gdk.Display.get_default ().get_app_launch_context ();
-                context.set_timestamp (Gdk.CURRENT_TIME);
-                launch (context, null, false);
-            });
+            switcheroo_action.activate.connect (on_switcheroo_activated);
 
             app_action_group.add_action (switcheroo_action);
 
@@ -112,30 +108,13 @@ public class Dock.App : Object {
         }
 
         var open_recent_action = new SimpleAction (OPEN_RECENT_ACTION, VariantType.STRING);
-        open_recent_action.activate.connect ((parameter) => {
-            var context = Gdk.Display.get_default ().get_app_launch_context ();
-            context.set_timestamp (Gdk.CURRENT_TIME);
-            launched ();
-            try {
-                var uris = new List<string> ();
-                uris.append (parameter.get_string ());
-                app_info.launch_uris (uris, context);
-            } catch (Error e) {
-                warning ("Could not open recent item with %s: %s", app_info.get_id (), e.message);
-            }
-        });
+        // Methods throughout, not closures: the app holds its actions, and the desktop's singletons outlive it
+        open_recent_action.activate.connect (on_open_recent);
         app_action_group.add_action (open_recent_action);
 
         foreach (var action in app_info.list_actions ()) {
             var simple_action = new SimpleAction (APP_ACTION.printf (action), null);
-            simple_action.activate.connect ((instance, variant) => {
-                var context = Gdk.Display.get_default ().get_app_launch_context ();
-                context.set_timestamp (Gdk.CURRENT_TIME);
-
-                // Don't use the local action to avoid memory leaks
-                var split = instance.name.split (".");
-                launch (context, split[1]);
-            });
+            simple_action.activate.connect (on_app_action);
             app_action_group.add_action (simple_action);
         }
 
@@ -144,7 +123,7 @@ public class Dock.App : Object {
         quit_action.set_enabled (false);
         quit_action.activate.connect (quit);
         app_action_group.add_action (quit_action);
-        notify["running"].connect (() => quit_action.set_enabled (running));
+        notify["running"].connect (on_running_changed);
 
         if (Environment.find_program_in_path ("com.oculusdesktop.software") != null) {
             uninstall_action = new SimpleAction (UNINSTALL_ACTION, null);
@@ -157,17 +136,56 @@ public class Dock.App : Object {
             app_action_group.add_action (view_action);
 
             var appcenter = Dock.AppCenter.get_default ();
-            appcenter.notify["dbus"].connect (() => on_appcenter_dbus_changed.begin ());
+            appcenter.notify["dbus"].connect (on_appcenter_dbus_notify);
             on_appcenter_dbus_changed.begin ();
         }
 
-        notify["pinned"].connect (() => {
-            check_remove ();
-        });
+        notify["pinned"].connect (on_pinned_changed);
 
-        WindowSystem.get_default ().notify["active-workspace"].connect (() => {
-            notify_property ("running-on-active-workspace");
-        });
+        WindowSystem.get_default ().notify["active-workspace"].connect (on_active_workspace_changed);
+    }
+
+    private void on_switcheroo_activated () {
+        var context = Gdk.Display.get_default ().get_app_launch_context ();
+        context.set_timestamp (Gdk.CURRENT_TIME);
+        launch (context, null, false);
+    }
+
+    private void on_open_recent (SimpleAction action, Variant? parameter) {
+        var context = Gdk.Display.get_default ().get_app_launch_context ();
+        context.set_timestamp (Gdk.CURRENT_TIME);
+        launched ();
+        try {
+            var uris = new List<string> ();
+            uris.append (parameter.get_string ());
+            app_info.launch_uris (uris, context);
+        } catch (Error e) {
+            warning ("Could not open recent item with %s: %s", app_info.get_id (), e.message);
+        }
+    }
+
+    private void on_app_action (SimpleAction action, Variant? parameter) {
+        var context = Gdk.Display.get_default ().get_app_launch_context ();
+        context.set_timestamp (Gdk.CURRENT_TIME);
+
+        var split = action.name.split (".");
+        launch (context, split[1]);
+    }
+
+    private void on_running_changed () {
+        ((SimpleAction) app_action_group.lookup_action (QUIT_ACTION)).set_enabled (running);
+    }
+
+    private void on_appcenter_dbus_notify () {
+        on_appcenter_dbus_changed.begin ();
+    }
+
+    private void on_pinned_changed () {
+        check_remove ();
+    }
+
+    private void on_active_workspace_changed () {
+        notify_property ("running-on-active-workspace");
     }
 
     private static Settings? privacy_settings = null;
@@ -226,9 +244,10 @@ public class Dock.App : Object {
             return;
         }
 
+        // Whose file it is costs nothing to ask; whether it still exists reads the disk, so that comes last
         var matching = new GLib.List<Gtk.RecentInfo> ();
         foreach (unowned var info in Gtk.RecentManager.get_default ().get_items ()) {
-            if (info.is_local () && info.exists () && recent_info_is_ours (info)) {
+            if (info.is_local () && recent_info_is_ours (info)) {
                 matching.prepend (info);
             }
         }
@@ -237,13 +256,18 @@ public class Dock.App : Object {
 
         uint shown = 0;
         foreach (unowned var info in matching) {
-            if (shown++ >= MAX_RECENT_ITEMS) {
+            if (shown >= MAX_RECENT_ITEMS) {
                 break;
+            }
+
+            if (!info.exists ()) {
+                continue;
             }
 
             var item = new MenuItem (info.get_display_name (), null);
             item.set_action_and_target_value (ACTION_PREFIX + OPEN_RECENT_ACTION, new Variant.string (info.get_uri ()));
             recent_menu.append_item (item);
+            shown++;
         }
     }
 

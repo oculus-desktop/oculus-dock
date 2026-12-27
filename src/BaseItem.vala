@@ -90,6 +90,31 @@ public class Dock.BaseItem : Gtk.Box {
 
     protected BaseItem () {}
 
+    private void on_icon_size_changed () {
+        icon_size = dock_settings.get_int ("icon-size");
+    }
+
+    private void on_motion (Gtk.EventControllerMotion controller, double x, double y) {
+        var device = controller.get_current_event_device ();
+
+        if (device != null && device.source == TOUCHSCREEN) {
+            return;
+        }
+
+        wait_and_show_tooltip (100);
+    }
+
+    private void on_leave () {
+        if (open_tooltip_timeout_id > 0) {
+            GLib.Source.remove (open_tooltip_timeout_id);
+            open_tooltip_timeout_id = 0;
+        }
+
+        if (popover_tooltip.visible) {
+            popover_tooltip.popdown ();
+        }
+    }
+
     construct {
         orientation = VERTICAL;
 
@@ -126,9 +151,7 @@ public class Dock.BaseItem : Gtk.Box {
         bind_property ("tooltip-text", tooltip_label, "label");
 
         icon_size = dock_settings.get_int ("icon-size");
-        dock_settings.changed["icon-size"].connect (() => {
-            icon_size = dock_settings.get_int ("icon-size");
-        });
+        dock_settings.changed["icon-size"].connect (on_icon_size_changed);
 
         fade = new Adw.TimedAnimation (
             this, 0, 1,
@@ -157,25 +180,9 @@ public class Dock.BaseItem : Gtk.Box {
         };
 
         var motion_controller = new Gtk.EventControllerMotion ();
-        motion_controller.motion.connect ((_controller, x, y) => {
-            var device = _controller.get_current_event_device ();
-
-            if (device.source == TOUCHSCREEN) {
-                return;
-            }
-
-            wait_and_show_tooltip (100);
-        });
-        motion_controller.leave.connect (() => {
-            if (open_tooltip_timeout_id > 0) {
-                GLib.Source.remove (open_tooltip_timeout_id);
-                open_tooltip_timeout_id = 0;
-            }
-
-            if (popover_tooltip.visible) {
-                popover_tooltip.popdown ();
-            }
-        });
+        // Methods: closures over the item, held by its own controllers, would keep it for good
+        motion_controller.motion.connect (on_motion);
+        motion_controller.leave.connect (on_leave);
 
         add_controller (motion_controller);
 
