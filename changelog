@@ -1,0 +1,80 @@
+* Sun Dec 27 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-19
+- fix: Tokyo is flat, with no bevels or shadows on its controls
+- feat: an opaque dock under Tokyo
+- feat: take the theme's corners and surface
+
+* Sun Dec 27 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-18
+- fix: free closed apps and do not check every recent file
+
+* Sat Dec 26 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-17
+- feat: take the theme's glass colour for the dock
+
+* Sat Dec 26 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-16
+- feat: tell the shell where each window's icon is
+
+* Sat Dec 26 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-15
+- test: restore the dock's state around each case with a GLib fixture
+
+* Sat Dec 26 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-14
+- fix: read Gala's renamed last-workspace shortcut
+
+* Fri Dec 25 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-13
+- fix: stop criticals from icon models, a lost bus and an early workspace load
+
+* Fri Dec 25 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-12
+- ci: release from a green main
+- test: cover launchers, windows, workspaces and dock services; run tests in CI
+- chore: merge upstream elementary/dock (787cf7ed)
+- Release 9.1.0 (#633)
+
+* Wed Dec 23 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-11
+- Keep a pinned GNOME Web launcher working by pinning Oculus Web in its place; Oculus Web in the default dock
+
+* Sun Dec 20 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-11
+- Open the menus and tooltips next to the dock instead of far above it
+
+* Thu Dec 17 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-9
+- Don't offer "Open with ... Graphics" when only one GPU can draw the screen
+
+* Tue Dec 15 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-8
+- Don't duplicate the pinned apps when the monitors change
+
+* Tue Dec 15 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-7
+- Follow Gala's unified D-Bus names (com.oculusdesktop.gala.*)
+
+* Tue Dec 15 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-6
+- Show an app without a desktop file by the icon of its window
+
+* Tue Dec 15 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-5
+- Use wlr-layer-shell through gtk4-layer-shell instead of the Pantheon panel protocol
+
+* Sun Dec 13 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-4
+- Add Quit to the menu of running apps
+
+* Sat Dec 12 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-3
+- Say which app a graphics card was chosen for, so Steam and Lutris keep the choice
+
+* Wed Dec 09 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-2
+- Merge upstream elementary changes of 2026-12-09: release notes and translations
+
+* Sat Dec 05 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-1
+- Oculus Desktop 27.0: version and tag 27.0-1 (upstream base 8.3.3); app IDs are com.oculusdesktop.*
+
+* Sat Dec 05 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.3.3-6
+- Recent documents in dock item menus (oculus/dock-extras)
+
+* Fri Dec 04 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.3.3-5
+- Ship the upstream license text with the package
+
+* Fri Dec 04 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.3.3-4
+- AppStream metadata: serve screenshots from the Oculus repository and drop upstream issue links from release notes
+
+* Fri Dec 04 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.3.3-3
+- AppStream metadata: developer is the Oculus Desktop Project, crediting upstream work by elementary, Inc.
+
+* Fri Dec 04 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.3.3-2
+- AppStream metadata: drop elementary.io donation/translate/contact links; point homepage, help and bug tracker at Oculus Desktop
+
+* Thu Dec 03 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.3.3-1
+- Initial package from tag 8.3.3
+
