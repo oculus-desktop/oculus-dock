@@ -48,7 +48,7 @@ public class Dock.BackgroundItem : BaseIconGroup {
             child = box
         };
         popover_menu.set_offset (0, POPOVER_OFFSET_Y);
-        popover_menu.add_css_class (Granite.STYLE_CLASS_MENU);
+        popover_menu.add_css_class ("menu");
         popover_menu.set_parent (this);
 
         tooltip_text = "%s\n%s".printf (
