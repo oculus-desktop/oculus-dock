@@ -117,7 +117,7 @@ public class Dock.Launcher : BaseItem {
         }
 
         var badge = new Gtk.Label ("!");
-        badge.add_css_class (Granite.STYLE_CLASS_BADGE);
+        badge.add_css_class ("badge");
 
         animatable_badge = new AnimatableWidget () {
             child = badge
