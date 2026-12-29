@@ -40,6 +40,15 @@ public class Dock.AppSystem : Object, UnityClient {
             return "com.oculusdesktop.web.desktop";
         }
 
+        // Renamed apps keep their place
+        string[] old_ids = { "com.oculusdesktop.settings.desktop", "com.oculusdesktop.wingpanel.desktop" }; // orbylis-keep
+        string[] new_ids = { "org.orbylis.settings.desktop", "org.orbylis.panel.desktop" };
+        for (int i = 0; i < old_ids.length; i++) {
+            if (id == old_ids[i] && new DesktopAppInfo (new_ids[i]) != null) {
+                return new_ids[i];
+            }
+        }
+
         return id;
     }
 
